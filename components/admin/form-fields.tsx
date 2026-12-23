@@ -17,7 +17,7 @@ export type FieldDef = {
   name: string; label: string;
   type?: "text" | "textarea" | "number" | "select" | "switch" | "image" | "email" | "tel" | "time" | "url" | "date" | "article" | "places";
   options?: readonly (string | { value: string; label: string })[];
-  hint?: string; optional?: boolean; full?: boolean; rows?: number; placeholder?: string;
+  hint?: string | ((v: Values) => string); optional?: boolean; full?: boolean; rows?: number; placeholder?: string;
   /** Select stores null instead of "" (for references to other records). */
   nullable?: boolean;
   showIf?: (v: Values) => boolean;
@@ -63,17 +63,18 @@ export function FormFields({ fields, values, errors, onChange }: { fields: Field
         const id = `${base}-${f.name}`;
         const value = values[f.name];
         const error = errors[f.name];
+        const hint = typeof f.hint === "function" ? f.hint(values) : f.hint;
         const common = { id, className: "input", placeholder: f.placeholder, ...invalid(id, error) };
         const full = f.full || f.type === "textarea" || f.type === "image" || f.type === "article" || f.type === "places";
         if (f.type === "switch")
           return (
             <div key={f.name} className={cn("flex items-center justify-between gap-4 rounded-xl border border-line px-4 py-3", full && "sm:col-span-2")}>
-              <div><p className="font-semibold">{f.label}</p>{f.hint && <p className="text-sm text-slate">{f.hint}</p>}</div>
+              <div><p className="font-semibold">{f.label}</p>{hint && <p className="text-sm text-slate">{hint}</p>}</div>
               <Switch checked={Boolean(value)} label={f.label} onChange={(v) => onChange(f.name, v)} />
             </div>
           );
         return (
-          <Field key={f.name} id={id} label={f.label} error={error} hint={f.hint} optional={f.optional} className={full ? "sm:col-span-2" : undefined}>
+          <Field key={f.name} id={id} label={f.label} error={error} hint={hint} optional={f.optional} className={full ? "sm:col-span-2" : undefined}>
             {f.type === "places" ? <PlacesField id={id} name={f.name} value={(value as Place[]) ?? []} errors={errors} onChange={(v) => onChange(f.name, v)} />
               : f.type === "article" ? <ArticleEditor id={id} value={String(value ?? "")} onChange={(v) => onChange(f.name, v)} aria={invalid(id, error)} />
               : f.type === "textarea" ? <textarea {...common} rows={f.rows ?? 3} value={String(value ?? "")} onChange={(e) => onChange(f.name, e.target.value)} />

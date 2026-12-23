@@ -4,6 +4,7 @@ import { rmSync } from "node:fs";
 import { after, before, describe, test } from "node:test";
 import mongoose from "mongoose";
 import sharp from "sharp";
+import { countPhrase } from "../lib/seo-copy";
 
 /** Drives the production build over HTTP, on its own port and a throwaway database. Run `npm run build` first. */
 const PORT = 3190;
@@ -66,6 +67,34 @@ after(async () => {
 });
 
 describe("public pages", () => {
+  test("every page uses its search phrase, with one h1, a unique title and a good description", async () => {
+    const routes = await col("destinations").find({ isPublished: true }).toArray();
+    const posts = await col("blogposts").find({ isPublished: true }).toArray();
+    const pages: [string, string][] = [
+      ["/", "Patiala taxi"], ["/about", "taxi company in Patiala"], ["/services", "taxi service in Patiala"], ["/fleet", "car rental in Patiala"], ["/destinations", "taxi from Patiala"],
+      ["/blog", "road trips from Patiala"], ["/reviews", "Sibal Travel reviews"], ["/contact", "taxi in Patiala"], ["/booking", "taxi booking in Patiala"],
+      ...routes.map((r): [string, string] => [`/destinations/${r.slug}`, `Patiala to ${r.name} taxi`]),
+      ...posts.map((p): [string, string] => [`/blog/${p.slug}`, p.keyword]),
+    ];
+    const titles = new Set<string>();
+    const report: string[] = [], few: string[] = [];
+    for (const [path, phrase] of pages) {
+      const html = (await call(path)).body.text as string;
+      const pick = (re: RegExp) => (html.match(re)?.[1] ?? "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
+      const text = html.slice(html.indexOf("<main"), html.indexOf("</main>")).replace(/<(script|style|template)[\s\S]*?<\/\1>/g, " ").replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'");
+      const n = countPhrase(text, phrase), words = text.split(/\s+/).length, title = pick(/<title>(.*?)<\/title>/), description = pick(/name="description" content="([^"]*)"/);
+      report.push(`${String(n).padStart(3)}x ${String(words).padStart(5)} words  ${title.length}/${description.length}  ${path}`);
+      if (n < 10) few.push(`${path}: "${phrase}" is used ${n} times`);
+      assert.equal(html.match(/<h1/g)?.length, 1, `${path}: h1`);
+      assert.ok(title && !titles.has(title), `${path}: title "${title}"`);
+      titles.add(title);
+      assert.ok(description.length >= 70 && description.length <= 160, `${path}: description of ${description.length}`);
+      assert.match(html, /<link rel="canonical"/);
+      for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(json);
+    }
+    if (process.env.SEO_REPORT) console.log(report.join("\n"));
+    assert.deepEqual(few, []);
+  });
   test("all pages render, unknown pages are 404", async () => {
     const paths = ["/", "/about", "/services", "/fleet", "/fleet?category=SUV", "/destinations", "/destinations?q=zzz", "/destinations/agra", "/contact", "/reviews", "/blog", "/blog/one-way-round-trip-or-local-rental", "/booking", "/sitemap.xml", "/robots.txt", "/admin/login"];
     const results = await Promise.all(paths.map((p) => call(p)));

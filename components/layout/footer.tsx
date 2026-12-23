@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandIcon } from "@/components/shared/icons";
 import { NAV } from "@/lib/nav";
-import type { Service, SiteSettings } from "@/lib/types";
-import { whatsappLink } from "@/lib/utils";
+import type { Destination, Service, SiteSettings } from "@/lib/types";
+import { routeName, whatsappLink } from "@/lib/utils";
 
-export function Footer({ settings, services }: { settings: SiteSettings; services: Service[] }) {
+export function Footer({ settings, services, routes }: { settings: SiteSettings; services: Service[]; routes: Destination[] }) {
   const { contact, social, company, footer, branding, website } = settings;
   const socials = (["facebook", "instagram", "youtube", "x"] as const).filter((k) => social[k]);
   const heading = "font-display text-base font-semibold text-white";
@@ -54,8 +54,16 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
           </ul>
         </div>
       </div>
+      {routes.length > 0 && (
+        <nav aria-label="Taxi routes" className="shell border-t border-white/15 py-8">
+          <h2 className={heading}>Taxi routes{settings.booking.baseCity && ` from ${settings.booking.baseCity}`}</h2>
+          <ul className="mt-2 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:mt-4 lg:grid-cols-5 lg:gap-y-2">
+            {routes.slice(0, 20).map((d) => <li key={d._id}><Link href={`/destinations/${d.slug}`} className={link}>{routeName(settings.booking.baseCity, d.name)}</Link></li>)}
+          </ul>
+        </nav>
+      )}
       <div className="border-t border-white/15">
-        <p className="shell py-5 text-sm">© {new Date().getFullYear()} {footer.copyright}</p>
+        <div className="shell flex flex-wrap items-center justify-between gap-x-6 py-4 text-sm"><p>© {new Date().getFullYear()} {footer.copyright}</p><Link href="/photo-credits" className={link}>Photo credits</Link></div>
       </div>
     </footer>
   );

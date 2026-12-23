@@ -16,12 +16,15 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Qu
   return (
     <>
       <PageHead title="Leads" text={`${total} ${filtered ? "matching " : ""}enquir${total === 1 ? "y" : "ies"}`} />
-      <form key={JSON.stringify(params)} action="/admin/leads" className="card mb-5 grid grid-cols-2 gap-3 p-4 sm:gap-4 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
-        <label className="col-span-2 lg:col-span-1"><span className="label">Search</span><input name="q" type="search" defaultValue={params.q} placeholder="Name, phone, email, message" className="input" /></label>
+      <form key={JSON.stringify(params)} action="/admin/leads" className="@container card mb-5 p-4">
+        {/* Sized by the space left beside the sidebar, not by the screen. */}
+        <div className="grid grid-cols-2 @4xl:grid-cols-[1.8fr_1fr_1fr_1.1fr_auto] items-end gap-3 *:min-w-0 sm:gap-4">
+        <label className="col-span-2 @4xl:col-span-1"><span className="label">Search</span><input name="q" type="search" defaultValue={params.q} placeholder="Name, phone or message" className="input" /></label>
         <label><span className="label">Status</span><select name="status" defaultValue={params.status} className="input"><option value="">All</option>{LEAD_STATUSES.map((x) => <option key={x} value={x}>{LEAD_STATUS_LABELS[x]}</option>)}</select></label>
         <label><span className="label">Source</span><select name="source" defaultValue={params.source} className="input"><option value="">All</option>{LEAD_SOURCES.map((x) => <option key={x} value={x}>{LEAD_SOURCE_LABELS[x]}</option>)}</select></label>
-        <label><span className="label">Sort</span><select name="sort" defaultValue={params.sort} className="input"><option value="">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name</option></select></label>
-        <div className="flex gap-2 max-lg:col-span-2 max-lg:*:flex-1"><button className="btn btn-primary">Apply</button>{(filtered || params.sort) && <Link href="/admin/leads" className="btn btn-outline">Clear</Link>}</div>
+        <label className="col-span-2 @4xl:col-span-1"><span className="label">Sort</span><select name="sort" defaultValue={params.sort} className="input"><option value="">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name</option></select></label>
+        <div className="col-span-2 flex gap-2 *:flex-1 @4xl:col-span-1 @4xl:*:flex-none"><button className="btn btn-primary">Apply</button>{(filtered || params.sort) && <Link href="/admin/leads" className="btn btn-outline">Clear</Link>}</div>
+        </div>
       </form>
       {rows.length ? (
         <div className="card overflow-x-auto">

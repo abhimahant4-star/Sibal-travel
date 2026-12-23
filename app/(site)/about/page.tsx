@@ -1,23 +1,34 @@
 import { Check } from "lucide-react";
 import { BookingCta } from "@/components/shared/cta";
+import { Guide } from "@/components/shared/guide";
 import { PageHero } from "@/components/shared/page-hero";
 import { Photo } from "@/components/shared/photo";
-import { getSettings } from "@/lib/data";
+import { getDestinations, getSettings, getVehicles } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
+import { aboutGuide, cityOf } from "@/lib/seo-copy";
 import { unsplash } from "@/lib/settings-defaults";
 
-export const generateMetadata = () => pageMetadata("About Us", "Who we are, how we work and why travellers trust us with their journeys.", "/about");
+export const generateMetadata = async () => {
+  const c = cityOf(await getSettings());
+  return pageMetadata(`About Us, a Taxi Company in ${c}`, `Meet the taxi company in ${c} for local rides, airport transfers and outstation trips. How we work, what we offer and why travellers trust us.`, "/about", undefined, [`taxi company in ${c}`, `travel company in ${c}`, `taxi operator ${c}`]);
+};
 
 export default async function About() {
-  const s = await getSettings();
-  const { about } = s;
+  const [s, routes, vehicles] = await Promise.all([getSettings(), getDestinations(), getVehicles()]);
+  const { about } = s, city = cityOf(s);
+  const farthest = Math.max(0, ...routes.map((d) => d.distanceKm ?? 0));
+  const facts = [[routes.length, "routes with fares and guides"], [new Set(vehicles.map((v) => v.category)).size, "types of vehicle"], [farthest, `km on our longest listed route`]].filter(([n]) => n);
   return (
     <>
-      <PageHero title={`About ${s.company.name}`} text={s.company.tagline} image={unsplash("1464822759023-fed622ff2c3b", 2000)} />
+      <PageHero title={`About ${s.company.name}`} text={`A taxi company in ${city} for local rides, airport transfers and outstation trips.`} trail={[["About", "/about"]]} image={unsplash("1464822759023-fed622ff2c3b", 2000)} />
       <section className="band">
         <div className="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div><h2 className="h2">Who we are</h2><p className="mt-5 text-lg leading-relaxed whitespace-pre-line text-slate">{about.intro}</p></div>
-          <div className="relative aspect-4/3 overflow-hidden rounded-3xl"><Photo src={about.image} alt="A driver at the wheel in the evening" sizes="(min-width:1024px) 50vw, 100vw" /></div>
+          <div><h2 className="h2">Who we are</h2><p className="mt-5 text-lg leading-relaxed whitespace-pre-line text-slate">{about.intro}</p>
+            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
+              {facts.map(([n, label]) => <div key={label} className="flex flex-col-reverse justify-end"><dt className="mt-1 text-sm leading-snug text-slate sm:text-base">{label}</dt><dd className="font-display text-3xl font-extrabold text-brand sm:text-4xl">{n}</dd></div>)}
+            </dl>
+          </div>
+          <div className="relative aspect-4/3 overflow-hidden rounded-3xl"><Photo src={about.image} alt="A white Toyota Innova Crysta ready for a trip" sizes="(min-width:1024px) 50vw, 100vw" /></div>
         </div>
       </section>
       <section className="bg-brand text-white">
@@ -36,13 +47,14 @@ export default async function About() {
       {about.trustPoints.length > 0 && (
         <section className="band bg-mist">
           <div className="shell">
-            <h2 className="h2">Why customers trust us</h2>
+            <h2 className="h2">Why travellers choose our taxi company in {city}</h2>
             <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {about.trustPoints.map((p) => <li key={p.title}><Check className="size-7 text-leaf" strokeWidth={3} aria-hidden /><h3 className="mt-3 text-lg font-bold">{p.title}</h3><p className="mt-1.5 leading-relaxed text-slate">{p.text}</p></li>)}
             </ul>
           </div>
         </section>
       )}
+      <Guide guide={aboutGuide(s, routes)} />
       <BookingCta settings={s} />
     </>
   );

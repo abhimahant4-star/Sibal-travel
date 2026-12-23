@@ -208,6 +208,7 @@ const blogSchema = z.object({
   image: image.default(""),
   category: text(40).default(""),
   author: text(80).default(""),
+  keyword: text(80).default(""),
   isPublished: z.boolean().default(false),
 });
 

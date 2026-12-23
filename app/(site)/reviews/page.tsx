@@ -1,13 +1,17 @@
 import { TestimonialCard } from "@/components/shared/cards";
 import { BookingCta } from "@/components/shared/cta";
+import { Guide } from "@/components/shared/guide";
 import { PageHero } from "@/components/shared/page-hero";
 import { Pagination } from "@/components/shared/pagination";
 import { ReviewForm } from "@/components/shared/review-form";
 import { getSettings, getTestimonials } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
-import { unsplash } from "@/lib/settings-defaults";
+import { cityOf, reviewsGuide } from "@/lib/seo-copy";
 
-export const generateMetadata = () => pageMetadata("Customer Reviews", "Read what our customers say about their trips, and share your own review.", "/reviews");
+export const generateMetadata = async () => {
+  const s = await getSettings(), c = cityOf(s), n = s.company.name;
+  return pageMetadata(`Customer Reviews of Our ${c} Taxis`, `Read ${n} reviews from travellers who booked a taxi in ${c}, and share your own with a rating and a photo.`, "/reviews", undefined, [`${n} reviews`, `${c} taxi reviews`, `best taxi service in ${c}`]);
+};
 const PER_PAGE = 12;
 
 export default async function Reviews({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
@@ -17,7 +21,7 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
   const average = reviews.reduce((sum, r) => sum + r.rating, 0) / (reviews.length || 1);
   return (
     <>
-      <PageHero title="Customer reviews" text={`Travelled with ${s.company.name}? Tell others how it went.`} image={unsplash("1469854523086-cc02fe5d8800", 2000)}>
+      <PageHero title={`${s.company.name} reviews`} text="Travelled with us? Tell others how it went." trail={[["Reviews", "/reviews"]]} image="/cars/himalayan-road.webp">
         <a href="#write" className="btn btn-light mt-7 lg:hidden">Write a review</a>
       </PageHero>
       <section className="band">
@@ -40,6 +44,7 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
           </div>
         </div>
       </section>
+      <Guide guide={reviewsGuide(s)} tinted />
       <BookingCta settings={s} />
     </>
   );

@@ -2,18 +2,27 @@ import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqList } from "@/components/home/faq-list";
+import { MilestoneRoad } from "@/components/home/milestone-road";
 import { QuickBook } from "@/components/home/quick-book";
-import { DestinationCard, ServiceCard, TestimonialCard, VehicleCard } from "@/components/shared/cards";
+import { DestinationCard, TestimonialCard, VehicleCard } from "@/components/shared/cards";
 import { ContactActions } from "@/components/shared/contact-actions";
 import { BookingCta } from "@/components/shared/cta";
+import { FareTable } from "@/components/shared/fare-table";
+import { Guide } from "@/components/shared/guide";
+import { serviceIcons } from "@/components/shared/icons";
+import { JsonLd } from "@/components/shared/json-ld";
 import { Photo } from "@/components/shared/photo";
 import { Reveal } from "@/components/shared/reveal";
 import { VEHICLE_CATEGORIES } from "@/lib/constants";
-import { getDestinations, getFaqs, getServices, getSettings, getTestimonials, getVehicles } from "@/lib/data";
-import { pageMetadata } from "@/lib/seo";
-import { cn, todayIST } from "@/lib/utils";
+import { getDestinations, getFaqs, getPricingRules, getServices, getSettings, getTestimonials, getVehicles } from "@/lib/data";
+import { faqData, pageMetadata, SITE_URL } from "@/lib/seo";
+import { cityOf, homeGuide } from "@/lib/seo-copy";
+import { cn, formatINR, todayIST } from "@/lib/utils";
 
-export const generateMetadata = (): Promise<Metadata> => pageMetadata(null, null, "/");
+export const generateMetadata = async (): Promise<Metadata> => {
+  const c = cityOf(await getSettings());
+  return pageMetadata(null, null, "/", undefined, [`${c} taxi`, `${c} taxi service`, `taxi in ${c}`, `outstation taxi from ${c}`, `cab service ${c}`]);
+};
 
 const STEPS = [
   ["Enter your trip", "Pickup, drop, date and the kind of vehicle you want."],
@@ -34,45 +43,49 @@ const Head = ({ title, text, more }: { title: string; text?: string; more?: Reac
 );
 
 export default async function Home() {
-  const [s, services, vehicles, destinations, testimonials, faqs] = await Promise.all([
-    getSettings(), getServices(), getVehicles(), getDestinations(), getTestimonials(), getFaqs(),
+  const [s, services, vehicles, destinations, testimonials, faqs, rules] = await Promise.all([
+    getSettings(), getServices(), getVehicles(), getDestinations(), getTestimonials(), getFaqs(), getPricingRules(),
   ]);
   const bookable = vehicles.filter((v) => v.isAvailable);
   const popular = (destinations.some((d) => d.isPopular) ? destinations.filter((d) => d.isPopular) : destinations).slice(0, 5);
   const fleet = (vehicles.some((v) => v.isFeatured) ? vehicles.filter((v) => v.isFeatured) : vehicles).slice(0, 3);
+  const city = cityOf(s);
   const jsonLd = {
-    "@context": "https://schema.org", "@type": "TaxiService", name: s.company.name, description: s.website.seoDescription,
-    url: process.env.NEXT_PUBLIC_SITE_URL, ...(s.contact.phone && { telephone: s.contact.phone }), ...(s.contact.address && { address: s.contact.address }),
+    "@context": "https://schema.org", "@type": "TaxiService", "@id": `${SITE_URL}/#business`, name: s.company.name, description: s.website.seoDescription,
+    url: SITE_URL, logo: new URL(s.branding.logo, SITE_URL).href, areaServed: [city, ...destinations.map((d) => d.name)],
+    ...(s.contact.phone && { telephone: s.contact.phone }), ...(s.contact.email && { email: s.contact.email }), ...(s.contact.address && { address: s.contact.address }),
+    ...(Object.values(s.social).some(Boolean) && { sameAs: Object.values(s.social).filter(Boolean) }),
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={jsonLd} />
 
-      <section className="relative isolate bg-brand-deep text-white">
+      <section className="relative isolate overflow-hidden bg-brand-deep text-white">
         <div className="absolute inset-0 -z-20 overflow-hidden"><Photo src={s.hero.image} alt="" sizes="100vw" priority /></div>
-        <div className="absolute inset-0 -z-10 bg-linear-to-b from-brand-deep/75 via-brand-deep/35 to-brand-deep/80" />
-        <div className="shell pt-12 pb-10 sm:pt-20 lg:pt-36">
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-brand-deep/80 via-brand-deep/45 to-brand-deep/85 lg:bg-linear-to-r lg:from-brand-deep/90 lg:via-brand-deep/45 lg:to-brand-deep/20" />
+        <div className="shell grid gap-9 pt-9 pb-10 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-10 lg:pt-16 lg:pb-12 xl:gap-16">
           <Reveal>
-            <h1 className="max-w-4xl text-[clamp(1.75rem,10.4vw,2.6rem)] leading-[1.05] font-extrabold sm:text-6xl lg:text-7xl">{s.hero.heading}</h1>
+            <h1>
+              <span className="block text-lg font-semibold tracking-normal text-sun sm:text-2xl">{city} taxi service</span>
+              <span className="mt-3 block text-[clamp(1.75rem,9vw,2.6rem)] leading-[1.06] font-extrabold sm:text-5xl xl:text-6xl">{s.hero.heading}</span>
+            </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/95 sm:text-xl">{s.hero.subtitle}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/booking" className="btn btn-light">Book Your Ride</Link>
-              <Link href="/destinations" className="btn btn-ghost-light">See all routes</Link>
-              {/* Phones have these in the bar at the bottom of the screen. */}
-              <ContactActions settings={s} className="btn-ghost-light max-md:hidden" />
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/destinations" className="btn btn-light">See routes and fares</Link>
+              {/* Phones and tablets have these in the bar at the bottom of the screen. */}
+              <ContactActions settings={s} className="btn-ghost-light max-lg:hidden" />
             </div>
           </Reveal>
-          <div className="mt-9 sm:mt-14 lg:mt-20">
-            <QuickBook today={todayIST()} categories={VEHICLE_CATEGORIES.filter((c) => bookable.some((v) => v.category === c))} places={destinations.map((d) => d.name)} from={s.booking.baseCity} />
-          </div>
+          <QuickBook today={todayIST()} categories={VEHICLE_CATEGORIES.filter((c) => bookable.some((v) => v.category === c))} places={destinations.map((d) => d.name)} from={s.booking.baseCity} />
         </div>
+        <MilestoneRoad routes={destinations} from={city} />
       </section>
 
       {popular.length > 0 && (
         <section className="band">
           <div className="shell">
-            <Head title={s.booking.baseCity ? `Popular routes from ${s.booking.baseCity}` : "Popular routes"} text="See the fare, the drive time and the best places to visit." more={<More href="/destinations">All {destinations.length} routes</More>} />
+            <Head title={`Popular ${city} taxi routes`} text="See the fare, the drive time and the best places to visit." more={<More href="/destinations">All {destinations.length} routes</More>} />
             <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
               {popular.map((d, i) => (
                 <div key={d._id} className={cn(i === 0 && "sm:col-span-2 lg:row-span-2")}><DestinationCard destination={d} from={s.booking.baseCity} large={i === 0} /></div>
@@ -82,19 +95,46 @@ export default async function Home() {
         </section>
       )}
 
+      <section className="band bg-mist">
+        <div className="shell">
+          <Head title={`${city} taxi fares`} text="Live one-way estimates. Pick a route to see every type of car." more={<More href="/destinations">Compare all fares</More>} />
+          <FareTable routes={destinations.slice(0, 8)} vehicles={vehicles} rules={rules} settings={s} caption={`One-way ${city} taxi fares by route and vehicle`} />
+        </div>
+      </section>
+
       {services.length > 0 && (
-        <section className="band bg-mist">
-          <div className="shell">
-            <Head title="A ride for every kind of trip" text="From an hour in town to a week on the road." more={<More href="/services">All services</More>} />
-            <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{services.slice(0, 4).map((x) => <ServiceCard key={x._id} service={x} />)}</Reveal>
+        <section className="band">
+          <div className="shell grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 className="h2">A ride for every kind of trip</h2>
+              <p className="lede">From an hour in town to a week on the road.</p>
+              <div className="relative mt-7 aspect-16/10 overflow-hidden rounded-3xl rounded-tr-[7rem]"><Photo src={services.find((x) => x.icon === "route")?.image ?? services[0].image} alt="A car on a mountain road in the Himalayas" sizes="(min-width:1024px) 40vw, 100vw" /></div>
+              <div className="mt-5"><More href="/services">All services</More></div>
+            </div>
+            <ul className="divide-y divide-line border-y border-line">
+              {services.slice(0, 8).map((x) => {
+                const Icon = serviceIcons[x.icon] ?? serviceIcons.car;
+                return (
+                  <li key={x._id} className="group relative flex items-center gap-4 py-4.5 sm:gap-5">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint text-brand transition-colors group-hover:bg-brand group-hover:text-white"><Icon className="size-5.5" aria-hidden /></span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-lg font-bold"><Link href={x.isEnquiry ? "/contact?topic=package" : `/booking?trip=${x.tripType}`} className="after:absolute after:inset-0 group-hover:text-brand">{x.title}</Link></h3>
+                      <p className="mt-0.5 leading-relaxed text-slate">{x.description}</p>
+                    </div>
+                    <span className="shrink-0 text-right text-sm text-slate max-sm:hidden">{x.startingPrice ? <>From <span className="block font-display text-lg font-bold text-ink">{formatINR(x.startingPrice)}</span></> : "On request"}</span>
+                    <ArrowRight className="size-5 shrink-0 text-leaf transition-transform group-hover:translate-x-1" aria-hidden />
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       )}
 
       {fleet.length > 0 && (
-        <section className="band">
+        <section className="band bg-mist">
           <div className="shell">
-            <Head title="Choose your vehicle" text="Match the car to your group, your bags and the road." more={<More href="/fleet">Full fleet</More>} />
+            <Head title={`Choose your ${city} taxi`} text="Match the car to your group, your bags and the road." more={<More href="/fleet">Full fleet</More>} />
             <Reveal className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{fleet.map((v) => <VehicleCard key={v._id} vehicle={v} />)}</Reveal>
           </div>
         </section>
@@ -102,13 +142,13 @@ export default async function Home() {
 
       <section className="bg-brand-deep text-white">
         <div className="grid lg:grid-cols-2">
-          <div className="relative min-h-80 lg:min-h-full"><Photo src={s.about.image} alt="A driver at the wheel in the evening" sizes="(min-width:1024px) 50vw, 100vw" /></div>
+          <div className="relative min-h-80 lg:min-h-full"><Photo src={s.about.image} alt="A white Toyota Innova Crysta ready for a trip" sizes="(min-width:1024px) 50vw, 100vw" /></div>
           <div className="px-4 py-16 sm:px-10 sm:py-24 lg:px-16">
             <h2 className="h2">Why choose {s.company.name}</h2>
             <ul className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
               {s.about.trustPoints.map((p) => (
                 <li key={p.title}>
-                  <h3 className="flex items-center gap-2.5 text-lg font-semibold"><Check className="size-5 shrink-0 text-[#6fd68b]" strokeWidth={3} aria-hidden />{p.title}</h3>
+                  <h3 className="flex items-center gap-2.5 text-lg font-semibold"><Check className="size-5 shrink-0 text-sun" strokeWidth={3} aria-hidden />{p.title}</h3>
                   <p className="mt-1.5 leading-relaxed text-white/85">{p.text}</p>
                 </li>
               ))}
@@ -119,7 +159,7 @@ export default async function Home() {
 
       <section className="band">
         <div className="shell">
-          <h2 className="h2">How it works</h2>
+          <h2 className="h2">How {city} taxi booking works</h2>
           <ol className="relative mt-12 grid gap-9 lg:grid-cols-4 lg:gap-6">
             <span aria-hidden className="absolute top-3 bottom-3 left-[1.3rem] border-l-3 border-dashed border-leaf/50 lg:top-[1.3rem] lg:right-[12%] lg:bottom-auto lg:left-6 lg:border-t-3 lg:border-l-0" />
             {STEPS.map(([title, text], i) => (
@@ -144,8 +184,11 @@ export default async function Home() {
         </section>
       )}
 
+      <Guide guide={homeGuide(s, destinations)} />
+
       {s.website.showFaqs && faqs.length > 0 && (
-        <section className="band" id="faqs">
+        <section className="band bg-mist" id="faqs">
+          <JsonLd data={faqData(faqs)} />
           <div className="shell grid gap-10 lg:grid-cols-[1fr_1.7fr]">
             <div><h2 className="h2">Questions, answered</h2><p className="lede">Something else on your mind? <Link href="/contact" className="font-semibold text-brand underline">Ask us</Link>.</p></div>
             <FaqList faqs={faqs} />

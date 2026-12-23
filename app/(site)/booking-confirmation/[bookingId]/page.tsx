@@ -68,7 +68,7 @@ export default async function Confirmation({ params, searchParams }: { params: P
           </section>
         </div>
         <div className="no-print mt-7 flex flex-wrap items-center gap-3">
-          {s.contact.whatsapp && <a href={whatsappLink(s.contact.whatsapp, message)} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><BrandIcon name="whatsapp" />Message us about this booking</a>}
+          {s.contact.whatsapp && <a href={whatsappLink(s.contact.whatsapp, message)} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><BrandIcon name="whatsapp" />Message us on WhatsApp</a>}
           <PrintButton /><Link href="/" className="btn btn-outline">Back to home</Link>
         </div>
         <p className="no-print mt-4 text-sm text-slate">Save this page&rsquo;s link to check your status later. Anyone with the link can see these details, so keep it private.</p>

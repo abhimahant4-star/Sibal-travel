@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata = { title: "Page not found | Sibal Travel" };
+export const metadata = { title: "Page not found | Sibal Travel", robots: { index: false } };
 
 export default function NotFound() {
   return (

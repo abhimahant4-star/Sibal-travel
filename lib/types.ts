@@ -33,7 +33,7 @@ export type PublicTestimonial = Omit<Testimonial, "phone" | "isPending">;
 export type Faq = Doc & { question: string; answer: string; isActive: boolean; order: number };
 
 export type BlogPost = Doc & {
-  title: string; slug: string; excerpt: string; content: string; image: string; category: string; author: string;
+  title: string; slug: string; excerpt: string; content: string; image: string; category: string; author: string; keyword: string;
   isPublished: boolean; publishedAt: string | null;
 };
 /** What lists need: everything except the full text. */

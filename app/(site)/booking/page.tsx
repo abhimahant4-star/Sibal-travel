@@ -1,13 +1,19 @@
 import Link from "next/link";
 import { BookingForm, type BookingPrefill, type CategoryOption } from "@/components/booking/booking-form";
 import { ContactActions } from "@/components/shared/contact-actions";
+import { Guide } from "@/components/shared/guide";
+import { JsonLd } from "@/components/shared/json-ld";
 import { EmptyState } from "@/components/shared/states";
 import { TRIP_TYPES, VEHICLE_CATEGORIES } from "@/lib/constants";
 import { getDestinations, getSettings, getVehicles } from "@/lib/data";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbData, pageMetadata } from "@/lib/seo";
+import { bookingGuide, cityOf } from "@/lib/seo-copy";
 import { todayIST } from "@/lib/utils";
 
-export const generateMetadata = () => pageMetadata("Book a Taxi", "Enter your trip, see the fare estimate and send a booking request. No account needed.", "/booking");
+export const generateMetadata = async () => {
+  const c = cityOf(await getSettings());
+  return pageMetadata(`Online Taxi Booking in ${c}`, `Online taxi booking in ${c}: enter your trip, see the fare estimate and send a request. No account and no payment needed.`, "/booking", undefined, [`taxi booking in ${c}`, `online cab booking ${c}`, `book taxi ${c}`]);
+};
 
 export default async function BookingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [s, vehicles, destinations, query] = await Promise.all([getSettings(), getVehicles(), getDestinations(), searchParams]);
@@ -34,11 +40,13 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
   const prefill = Object.fromEntries(Object.entries(candidates).filter(([, v]) => v !== undefined)) as BookingPrefill;
 
   return (
+    <>
+    <JsonLd data={breadcrumbData([["Home", "/"], ["Book", "/booking"]])} />
     <div className="bg-mist">
       <div className="shell py-10 sm:py-14">
-        <h1 className="text-4xl font-bold sm:text-5xl">Book your ride</h1>
+        <h1 className="text-4xl font-bold sm:text-5xl">Taxi booking in {cityOf(s)}</h1>
         <p className="lede">Fill in your trip to see the fare, then send your request. We will contact you to confirm.</p>
-        <div className="mb-5 flex md:mt-5 md:mb-9 flex-wrap gap-3"><ContactActions settings={s} message={prefill.drop && `Hello ${s.company.name}, I would like to book a taxi from ${prefill.pickup ?? "my location"} to ${prefill.drop}.`} className="btn-outline bg-white max-md:hidden" /></div>
+        <div className="mb-5 flex md:mt-5 md:mb-9 flex-wrap gap-3"><ContactActions settings={s} message={prefill.drop && `Hello ${s.company.name}, I would like to book a taxi from ${prefill.pickup ?? "my location"} to ${prefill.drop}.`} className="btn-outline bg-white max-lg:hidden" /></div>
         {!s.booking.enabled || !options.length ? (
           <EmptyState title="Online booking is paused right now" text="Please contact us and we will arrange your trip."><Link href="/contact" className="btn btn-primary">Contact us</Link></EmptyState>
         ) : (
@@ -46,5 +54,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
         )}
       </div>
     </div>
+    <Guide guide={bookingGuide(s, destinations)} />
+    </>
   );
 }

@@ -14,13 +14,16 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHead title="Bookings" text={`${total} ${filtered ? "matching " : ""}booking${total === 1 ? "" : "s"}`} />
-      <form key={JSON.stringify(params)} action="/admin/bookings" className="card mb-5 grid grid-cols-2 gap-3 p-4 sm:gap-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] lg:items-end">
-        <label className="col-span-2 lg:col-span-1"><span className="label">Search</span><input name="q" type="search" defaultValue={params.q} placeholder="Booking ID, name, phone, place" className="input" /></label>
-        <label><span className="label">Status</span><select name="status" defaultValue={params.status} className="input"><option value="">All</option>{BOOKING_STATUSES.map((s) => <option key={s} value={s}>{BOOKING_STATUS_LABELS[s]}</option>)}</select></label>
-        <label><span className="label">Date of</span><select name="by" defaultValue={params.by} className="input"><option value="">Pickup</option><option value="created">Request</option></select></label>
-        <label className="max-[359px]:col-span-2"><span className="label">From</span><input name="from" type="date" defaultValue={params.from} className="input" /></label>
-        <label className="max-[359px]:col-span-2"><span className="label">To</span><input name="to" type="date" defaultValue={params.to} className="input" /></label>
-        <div className="flex gap-2 max-lg:col-span-2 max-lg:*:flex-1"><button className="btn btn-primary">Filter</button>{filtered && <Link href="/admin/bookings" className="btn btn-outline">Clear</Link>}</div>
+      <form key={JSON.stringify(params)} action="/admin/bookings" className="@container card mb-5 p-4">
+        {/* Sized by the space left beside the sidebar, not by the screen. */}
+        <div className="grid grid-cols-2 @3xl:grid-cols-4 @5xl:grid-cols-[1.7fr_1fr_1fr_1.1fr_1.1fr_auto] items-end gap-3 *:min-w-0 sm:gap-4">
+        <label className="col-span-2 @5xl:col-span-1"><span className="label">Search</span><input name="q" type="search" defaultValue={params.q} placeholder="ID, name, phone, place" className="input" /></label>
+        <label className="col-span-2 @xs:col-span-1"><span className="label">Status</span><select name="status" defaultValue={params.status} className="input"><option value="">All</option>{BOOKING_STATUSES.map((s) => <option key={s} value={s}>{BOOKING_STATUS_LABELS[s]}</option>)}</select></label>
+        <label className="col-span-2 @xs:col-span-1"><span className="label">Date of</span><select name="by" defaultValue={params.by} className="input"><option value="">Pickup</option><option value="created">Request</option></select></label>
+        <label className="col-span-2 @xs:col-span-1"><span className="label">From</span><input name="from" type="date" defaultValue={params.from} className="input" /></label>
+        <label className="col-span-2 @xs:col-span-1"><span className="label">To</span><input name="to" type="date" defaultValue={params.to} className="input" /></label>
+        <div className="col-span-2 flex gap-2 *:flex-1 @5xl:col-span-1 @5xl:*:flex-none"><button className="btn btn-primary">Filter</button>{filtered && <Link href="/admin/bookings" className="btn btn-outline">Clear</Link>}</div>
+        </div>
       </form>
       {rows.length ? (
         <div className="card overflow-x-auto">

@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     vision: "To be the first number our customers think of whenever they need to be somewhere.",
     experience:
       "Hill roads, early flights, family holidays and wedding convoys all need something different. We plan the vehicle, the route and the timing around the trip you are actually taking.",
-    image: unsplash("1449965408869-eaa3f722e40d", 1400),
+    image: "/cars/innova-crysta-side.webp",
     trustPoints: [
       { title: "A clear estimate first", text: "See each part of the fare before you send a booking request." },
       { title: "Confirmed by a person", text: "Our team checks every request before it becomes a booking." },

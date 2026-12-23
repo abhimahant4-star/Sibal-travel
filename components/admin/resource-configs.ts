@@ -1,4 +1,6 @@
 import { FUEL_TYPES, PRICING_META, PRICING_TYPES, SERVICE_ICONS, TRIP_LABELS, TRIP_TYPES, VEHICLE_CATEGORIES, type PricingType } from "@/lib/constants";
+import { plainText } from "@/lib/article";
+import { countPhrase } from "@/lib/seo-copy";
 import { formatDate, formatINR } from "@/lib/utils";
 import type { FieldDef, Values } from "./form-fields";
 
@@ -109,12 +111,21 @@ export const resourceConfigs: Record<ResourceName, Config> = {
     subtitle: (r) => [r.category, r.isPublished ? `Published ${formatDate(r.publishedAt as string | null)}` : "Draft"].filter(Boolean).join(", "),
     view: (r) => (r.isPublished ? `/blog/${r.slug}` : null),
     toggles: [{ name: "isPublished", label: "Published" }],
-    defaults: { title: "", content: "", image: "", excerpt: "", category: "", author: "", isPublished: false },
+    defaults: { title: "", content: "", image: "", excerpt: "", category: "", author: "", keyword: "", isPublished: false },
     fields: () => [
       { name: "title", label: "Title", full: true },
       { name: "image", label: "Cover photo", type: "image", optional: true },
       { name: "content", label: "Post", type: "article" },
       { name: "excerpt", label: "Short summary", type: "textarea", rows: 2, optional: true, hint: "Shown in the blog list and in search results. Left empty, the start of the post is used." },
+      {
+        name: "keyword", label: "Search phrase", optional: true, full: true, placeholder: "Patiala to Shimla taxi",
+        hint: (v) => {
+          const phrase = String(v.keyword ?? "").trim();
+          if (!phrase) return "What people would type into Google to find this post. The number of times you use it is counted here.";
+          const n = countPhrase(`${v.title} ${plainText(String(v.content ?? ""))}`, phrase);
+          return `Used ${n} time${n === 1 ? "" : "s"} in the title and post. ${n < 10 ? "Aim for about 10 in a full-length post, and only where it reads naturally." : "That is enough."}`;
+        },
+      },
       { name: "category", label: "Category", optional: true, placeholder: "Travel tips", hint: "Visitors can filter by category." },
       { name: "author", label: "Author", optional: true, hint: "Left empty, your company name is shown." },
       { name: "isPublished", label: "Published", type: "switch", full: true, hint: "Off: saved as a draft that only you can see." },

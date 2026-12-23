@@ -11,6 +11,8 @@ const schema = new Schema(
     content: { type: String, required: true, maxlength: 30000 },
     image: { type: String, default: "" },
     category: { type: String, default: "", maxlength: 40 },
+    /** The search phrase the post is written for. */
+    keyword: { type: String, default: "", maxlength: 80 },
     author: { type: String, default: "", maxlength: 80 },
     isPublished: { type: Boolean, default: false },
     /** The first time the post went live. */

@@ -1,27 +1,33 @@
 import Link from "next/link";
 import { VehicleCard } from "@/components/shared/cards";
 import { BookingCta } from "@/components/shared/cta";
+import { Guide } from "@/components/shared/guide";
 import { PageHero } from "@/components/shared/page-hero";
 import { EmptyState } from "@/components/shared/states";
 import { VEHICLE_CATEGORIES } from "@/lib/constants";
 import { getSettings, getVehicles } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
-import { unsplash } from "@/lib/settings-defaults";
+import { cityOf, fleetGuide } from "@/lib/seo-copy";
 import { cn } from "@/lib/utils";
 
-export const generateMetadata = () => pageMetadata("Our Fleet", "Compare our vehicles by seats, luggage space and starting price, then book the one that fits.", "/fleet");
+export const generateMetadata = async () => {
+  const c = cityOf(await getSettings());
+  return pageMetadata(`Car Rental in ${c} with Driver`, `Compare cars for car rental in ${c} with a driver: hatchback, sedan, SUV, MUV and tempo traveller, with seats, luggage space and starting prices.`, "/fleet", undefined, [`car rental in ${c}`, `car hire ${c}`, `SUV on rent ${c}`, `tempo traveller ${c}`]);
+};
 
 export default async function Fleet({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const [s, all, { category }] = await Promise.all([getSettings(), getVehicles(), searchParams]);
+  const city = cityOf(s);
   const categories = VEHICLE_CATEGORIES.filter((c) => all.some((v) => v.category === c));
   const selected = categories.find((c) => c === category);
   const vehicles = selected ? all.filter((v) => v.category === selected) : all;
   const pill = (on: boolean) => cn("rounded-full border px-4 py-2 font-semibold transition-colors", on ? "border-brand bg-brand text-white" : "border-line hover:border-brand hover:text-brand");
   return (
     <>
-      <PageHero title="Our fleet" text="Small cars for two, big ones for the whole family." image={unsplash("1519641471654-76ce0107ad1b", 2000)} />
+      <PageHero title={`Car rental in ${city} with a driver`} text="Small cars for two, big ones for the whole family." trail={[["Fleet", "/fleet"]]} image="/cars/xuv500-rear.webp" />
       <section className="band">
         <div className="shell">
+          <h2 className="h2 mb-7">{selected ? `${selected} car rental in ${city}` : `Vehicles for car rental in ${city}`}</h2>
           {categories.length > 1 && (
             <nav aria-label="Vehicle categories" className="mb-9 flex flex-wrap gap-2">
               <Link href="/fleet" scroll={false} className={pill(!selected)} aria-current={!selected ? "page" : undefined}>All</Link>
@@ -32,6 +38,7 @@ export default async function Fleet({ searchParams }: { searchParams: Promise<{ 
             : <EmptyState title="Our fleet is being updated" text="Contact us and we will find a vehicle for your trip."><Link href="/contact" className="btn btn-primary">Contact us</Link></EmptyState>}
         </div>
       </section>
+      <Guide guide={fleetGuide(s)} tinted />
       <BookingCta settings={s} />
     </>
   );

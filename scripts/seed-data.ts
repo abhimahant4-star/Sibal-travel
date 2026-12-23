@@ -10,23 +10,23 @@ const img = (id: string) => unsplash(id, 1200);
 export const BASE_CITY = "Patiala";
 
 export const vehicles = [
-  { name: "Compact hatchback", category: "Hatchback", image: img("1541899481282-d53bffe3c35d"), description: "Easy to park and easy on the budget, for one or two people in town.", passengers: 4, luggage: 1, fuelType: "Petrol", startingPrice: 900, isFeatured: false },
-  { name: "Comfort sedan", category: "Sedan", image: img("1571987502227-9231b837d92a"), description: "A smooth, quiet choice for airport runs and highway drives.", passengers: 4, luggage: 3, fuelType: "Petrol", startingPrice: 1200, isFeatured: true },
-  { name: "Family SUV", category: "SUV", image: img("1519641471654-76ce0107ad1b"), description: "Higher seating and more grip for hill roads.", passengers: 6, luggage: 4, fuelType: "Diesel", startingPrice: 1800, isFeatured: true },
-  { name: "Seven-seat MUV", category: "MUV", image: img("1533473359331-0135ef1b58bf"), description: "Three rows, so the whole family travels together.", passengers: 7, luggage: 4, fuelType: "Diesel", startingPrice: 2000, isFeatured: true },
-  { name: "Executive sedan", category: "Luxury", image: img("1503376780353-7e6692767b70"), description: "For weddings, guests and important meetings.", passengers: 4, luggage: 3, fuelType: "Petrol", startingPrice: 4500, isFeatured: false },
-  { name: "Group coach", category: "Tempo Traveller", image: img("1544620347-c4fd4a3d5957"), description: "One vehicle for the whole group, with room for the bags.", passengers: 16, luggage: 14, fuelType: "Diesel", startingPrice: 5000, isFeatured: false },
+  { name: "Compact hatchback", category: "Hatchback", image: "/cars/wagonr.webp", description: "Easy to park and easy on the budget, for one or two people in town.", passengers: 4, luggage: 1, fuelType: "Petrol", startingPrice: 900, isFeatured: false },
+  { name: "Comfort sedan", category: "Sedan", image: "/cars/dzire.webp", description: "A smooth, quiet choice for airport runs and highway drives.", passengers: 4, luggage: 3, fuelType: "Petrol", startingPrice: 1200, isFeatured: true },
+  { name: "Family SUV", category: "SUV", image: "/cars/xuv500.webp", description: "Higher seating and more grip for hill roads.", passengers: 6, luggage: 4, fuelType: "Diesel", startingPrice: 1800, isFeatured: true },
+  { name: "Seven-seat MUV", category: "MUV", image: "/cars/innova-crysta.webp", description: "Three rows, so the whole family travels together.", passengers: 7, luggage: 4, fuelType: "Diesel", startingPrice: 2000, isFeatured: true },
+  { name: "Executive sedan", category: "Luxury", image: "/cars/mercedes-e-class.webp", description: "For weddings, guests and important meetings.", passengers: 4, luggage: 3, fuelType: "Petrol", startingPrice: 4500, isFeatured: false },
+  { name: "Group coach", category: "Tempo Traveller", image: "/cars/force-traveller.webp", description: "One vehicle for the whole group, with room for the bags.", passengers: 16, luggage: 14, fuelType: "Diesel", startingPrice: 5000, isFeatured: false },
 ].map((v, order) => ({ ...v, order, ac: true }));
 
 export const destinations = routes((km) => 100 + 11 * km);
 
 export const services = [
-  { title: "Local Taxi Service", icon: "car", tripType: "local_rental", startingPrice: 1200, image: img("1541899481282-d53bffe3c35d"), description: "A car and driver by the hour for errands, visits and meetings around the city." },
-  { title: "Outstation Taxi", icon: "route", tripType: "round_trip", startingPrice: 3500, image: img("1500530855697-b586d89ba3ee"), description: "Travel between cities at your own pace, with stops wherever you like." },
+  { title: "Local Taxi Service", icon: "car", tripType: "local_rental", startingPrice: 1200, image: "/cars/dzire-rear.webp", description: "A car and driver by the hour for errands, visits and meetings around the city." },
+  { title: "Outstation Taxi", icon: "route", tripType: "round_trip", startingPrice: 3500, image: "/cars/himalayan-road.webp", description: "Travel between cities at your own pace, with stops wherever you like." },
   { title: "Airport Transfers", icon: "plane", tripType: "one_way", startingPrice: 900, image: img("1436491865332-7a61a109cc05"), description: "Pickups and drops planned around your flight, at any hour." },
-  { title: "One-Way Taxi", icon: "arrow", tripType: "one_way", startingPrice: 1200, image: img("1449965408869-eaa3f722e40d"), description: "Going but not coming back? Book the single journey." },
-  { title: "Round-Trip Taxi", icon: "repeat", tripType: "round_trip", startingPrice: 3500, image: img("1469854523086-cc02fe5d8800"), description: "The same car there and back, for a day or several." },
-  { title: "Full-Day Taxi Rental", icon: "clock", tripType: "local_rental", startingPrice: 2000, image: img("1571987502227-9231b837d92a"), description: "Eight hours with a car on call, for weddings, shopping or work." },
+  { title: "One-Way Taxi", icon: "arrow", tripType: "one_way", startingPrice: 1200, image: "/cars/dzire-open-road.webp", description: "Going but not coming back? Book the single journey." },
+  { title: "Round-Trip Taxi", icon: "repeat", tripType: "round_trip", startingPrice: 3500, image: "/cars/innova-crysta-rear.webp", description: "The same car there and back, for a day or several." },
+  { title: "Full-Day Taxi Rental", icon: "clock", tripType: "local_rental", startingPrice: 2000, image: "/cars/innova-crysta-side.webp", description: "Eight hours with a car on call, for weddings, shopping or work." },
   { title: "Sightseeing Tours", icon: "camera", tripType: "local_rental", startingPrice: 2000, image: img("1587474260584-136574528ed5"), description: "See the monuments and viewpoints without arranging a ride between each one." },
   { title: "Customized Travel Packages", icon: "map", tripType: "round_trip", isEnquiry: true, startingPrice: null, image: img("1488646953014-85cb44e25828"), description: "Tell us the places, days and people. We put the whole plan together." },
 ].map((s, order) => ({ ...s, order }));
@@ -72,43 +72,98 @@ export const pricing = (destinationId: (name: string) => unknown) => [
 
 export const posts = [
   {
-    title: "How to plan a comfortable road trip to the hills", slug: "plan-a-comfortable-road-trip-to-the-hills", category: "Travel tips", image: img("1464822759023-fed622ff2c3b"),
-    excerpt: "Start early, pack light and leave room for stops. A few simple choices make a long mountain drive much easier.",
-    content: `A drive into the mountains takes longer than the map suggests. Roads narrow, traffic bunches up and the views ask for a stop. Planning for that makes the day far more relaxed.
+    title: "How to plan a comfortable road trip from Patiala to the hills", slug: "plan-a-comfortable-road-trip-to-the-hills", category: "Travel tips", keyword: "road trip from Patiala", image: img("1464822759023-fed622ff2c3b"),
+    excerpt: "Planning a road trip from Patiala to the hills? Start early, pack light and leave room for stops. Here is how to make a long mountain drive easier.",
+    content: `A road trip from Patiala to the mountains takes longer than the map suggests. Roads narrow, traffic bunches up and the views ask for a stop. Planning for that makes the day far more relaxed.
+
+This guide covers where to go, what to pack and when to leave on a road trip from Patiala.
+
+## Pick the right destination
+
+For a first road trip from Patiala with children or older relatives, choose somewhere close, such as [Kasauli](/destinations/kasauli) or [Shimla](/destinations/shimla). You arrive with energy left for an evening walk.
+
+With three days or more, a road trip from Patiala to [Manali](/destinations/manali) or [Dharamshala](/destinations/dharamshala) is worth the longer drive. Keep at least two nights there, so that you are not back in the car the next morning.
 
 ## Before you leave
 
 - **Start early.** You avoid city traffic and reach the winding roads in daylight.
 - **Choose the right vehicle.** Four adults with luggage are happier in an SUV than a small car.
 - **Check the weather and road news** the evening before, especially in the monsoon and in winter.
+- **Book your stay first.** Hill towns fill up at weekends, and a late search for a room can spoil a good road trip from Patiala.
+
+## What to pack
+
+A road trip from Patiala starts in the warmth of the plains and can end in cold wind. Keep one warm layer for each person inside the car, not at the bottom of a suitcase. Add water, some snacks, a phone charger and any regular medicines.
 
 ## On the way
 
 1. Stop every two hours, even for five minutes.
 2. Sit in front, or look at the horizon, if you feel unwell on bends.
-3. Keep water, a light jacket and any medicines within reach.
+3. Eat light before the climb and save the big meal for later.
+4. Carry some cash for tolls, parking and small tea stalls.
 
 > Tell us about stops you would like to make when you book, so there is time for them.
 
-Ready to go? [Book your ride](/booking) or [see our destinations](/destinations).`,
+## When to go
+
+March to June is the easiest season for a road trip from Patiala to the hills. December to February brings snow to higher places, along with slower roads. In the monsoon, leave spare time in case of rain.
+
+## Should you drive or take a taxi?
+
+Driving yourself gives you freedom, but the person at the wheel sees little of the view. On a road trip from Patiala with a driver, everybody can rest, and nobody has to handle hill bends after dark.
+
+If you want the same car for sightseeing, book a round trip. If you plan to stay for a week, two one-way bookings may suit you better. Our guide to [one way, round trip and local rental](/blog/one-way-round-trip-or-local-rental) explains the difference.
+
+## Ready to go?
+
+Compare [routes and fares](/destinations) for your next road trip from Patiala, or [book your ride](/booking) and see the estimate in a few minutes.`,
   },
   {
-    title: "One way, round trip or local rental: which should you book?", slug: "one-way-round-trip-or-local-rental", category: "Booking help", image: img("1449965408869-eaa3f722e40d"),
-    excerpt: "A quick guide to choosing the trip type that suits your plan, and what each fare is based on.",
-    content: `The right trip type depends on whether the car needs to wait for you.
+    title: "One way taxi, round trip or local rental: which should you book?", slug: "one-way-round-trip-or-local-rental", category: "Booking help", keyword: "one way taxi", image: "/cars/dzire-side.webp",
+    excerpt: "When is a one way taxi the better choice, and when does a round trip or local rental cost less? A quick guide to picking the trip type that suits your plan.",
+    content: `The right trip type depends on one question: does the car need to wait for you? If it does not, a one way taxi is usually the simplest choice. If it does, look at a round trip or a local rental.
 
-## One way
+## When a one way taxi makes sense
 
-Choose this when you are not coming back, or not for a while. The fare is based on the distance to your drop location.
+Choose a one way taxi when you are not coming back, or not for a while. The fare is based on the distance to your drop location.
 
-## Round trip
+It works well for:
 
-Best when you return within a few days and want the same car with you throughout. The fare covers the distance both ways, and may include a daily minimum and a driver allowance.
+- airport and railway station drops
+- moving to another city for work or study
+- holidays of a week or more, where the car would stand idle
+- trips where you return by train, bus or flight
 
-## Local rental
+You can book a second one way taxi for the return when your dates are fixed.
 
-Made for a day of errands, meetings or sightseeing. You book by the hour, with a set number of kilometres included.
+## When a round trip is better
 
-Still not sure? [Ask us](/contact) and we will suggest the better option for your plan.`,
+A round trip is best when you return within a few days and want the same car with you throughout. The fare covers the distance both ways, and may include a daily minimum and a driver allowance.
+
+Compare it with the price of a one way taxi in each direction. For a same-day return, or a trip with sightseeing on the way, the round trip often saves effort because the car is always there.
+
+## When to book a local rental
+
+A local rental is made for a day of errands, meetings or sightseeing. You book by the hour, with a set number of kilometres included. If you go beyond them, the extra hours and kilometres are added at the rates shown in your estimate.
+
+## An example
+
+Think of a family going from [Patiala to Delhi](/destinations/delhi). For a flight abroad, a one way taxi is enough. For a wedding with two nights in the city, a round trip keeps the car close by. For a day of shopping in Patiala before the trip, a local rental does the job.
+
+## What can change the fare
+
+Whether you book a one way taxi or a round trip, the same things affect the price:
+
+1. The distance and the type of vehicle.
+2. A pickup late at night, which can add a night charge.
+3. Tolls, parking and state taxes, which may be extra.
+
+> The booking form shows each part of the estimate, so you can switch between trip types and compare.
+
+## Quick answer
+
+Take a one way taxi if you are staying on, a round trip if you are coming back soon, and a local rental if you are not leaving town.
+
+Still not sure? [Ask us](/contact) and we will suggest the better option, or [open the booking form](/booking) to check the fare for a one way taxi now.`,
   },
 ];

@@ -17,9 +17,9 @@ export function PlacesField({ id, name, value, errors, onChange }: { id: string;
         const key = `${id}-${i}`;
         const error = errors[`${name}.${i}.name`] ?? errors[`${name}.${i}.text`] ?? errors[`${name}.${i}.image`];
         return (
-          <fieldset key={i} className="space-y-3 rounded-xl border border-line p-4">
+          <fieldset key={i} className="space-y-3 rounded-xl border border-line p-3 sm:p-4">
             <legend className="sr-only">Place {i + 1}</legend>
-            <div className="flex items-end gap-1">
+            <div className="flex items-end sm:gap-1">
               <div className="min-w-0 flex-1"><label className="label" htmlFor={`${key}-n`}>Place {i + 1}</label><input id={`${key}-n`} className="input" maxLength={80} value={p.name} onChange={(e) => set(i, { name: e.target.value })} /></div>
               <button type="button" disabled={i === 0} aria-label={`Move ${p.name || "place"} up`} className={`${icon} text-brand hover:bg-mint`} onClick={() => onChange([...value.slice(0, i - 1), p, value[i - 1], ...value.slice(i + 1)])}><ArrowUp className="size-4.5" aria-hidden /></button>
               <button type="button" aria-label={`Remove ${p.name || "place"}`} className={`${icon} text-danger hover:bg-mist`} onClick={() => onChange(value.filter((_, n) => n !== i))}><Trash2 className="size-4.5" aria-hidden /></button>
