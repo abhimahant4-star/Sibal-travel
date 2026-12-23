@@ -10,6 +10,7 @@ import { PostCard } from "@/components/shared/post-card";
 import { readingMinutes } from "@/lib/article";
 import { getPost, getPosts, getSettings } from "@/lib/data";
 import { JsonLd } from "@/components/shared/json-ld";
+import { PATHS, postPath } from "@/lib/paths";
 import { breadcrumbData, pageMetadata, SITE_URL as SITE } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
@@ -18,7 +19,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPost((await params).slug);
   if (!p) return {};
-  const meta = await pageMetadata(p.title, p.excerpt, `/blog/${p.slug}`, p.image, [p.keyword, p.category].filter(Boolean));
+  const meta = await pageMetadata(p.title, p.excerpt, postPath(p.slug), p.image, [p.keyword, p.category].filter(Boolean));
   return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: p.publishedAt ?? undefined, modifiedTime: p.updatedAt } };
 }
 
@@ -38,9 +39,9 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <JsonLd data={breadcrumbData([["Home", "/"], ["Blog", "/blog"], [p.title, `/blog/${p.slug}`]])} />
+      <JsonLd data={breadcrumbData([["Home", "/"], ["Blog", PATHS.blog], [p.title, postPath(p.slug)]])} />
       <article className="shell max-w-3xl py-10 sm:py-16">
-        <Link href="/blog" className="tap inline-flex items-center gap-2 font-semibold text-brand hover:underline"><ArrowLeft className="size-4" aria-hidden />All posts</Link>
+        <Link href={PATHS.blog} className="tap inline-flex items-center gap-2 font-semibold text-brand hover:underline"><ArrowLeft className="size-4" aria-hidden />All posts</Link>
         <h1 className="mt-6 text-4xl leading-tight font-bold sm:text-5xl">{p.title}</h1>
         <p className="mt-4 text-slate">By {author} · {formatDate(p.publishedAt)} · {readingMinutes(p.content)} min read</p>
         {p.image && <div className="relative my-9 aspect-16/9 overflow-hidden rounded-3xl"><Photo src={p.image} alt={p.title} sizes="(min-width:768px) 720px, 100vw" priority /></div>}

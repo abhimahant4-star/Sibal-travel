@@ -10,26 +10,31 @@ import { Milestone } from "@/components/shared/milestone";
 import { PageHero } from "@/components/shared/page-hero";
 import { Photo } from "@/components/shared/photo";
 import { getDestinations, getPricingRules, getSettings, getVehicles } from "@/lib/data";
+import { PATHS, routePath, routeSlug } from "@/lib/paths";
 import { routeFares } from "@/lib/route-fares";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { cityOf, routeGuide, routeKeyword } from "@/lib/seo-copy";
 import { formatINR, photoSource, routeName } from "@/lib/utils";
 
-type Props = { params: Promise<{ slug: string }> };
-const find = async (slug: string) => (await getDestinations()).find((d) => d.slug === slug);
+type Props = { params: Promise<{ route: string }> };
+/** Finds the route behind an address such as "patiala-to-shimla-taxi". */
+const find = async (segment: string) => {
+  const slug = routeSlug(segment);
+  return slug && (await getDestinations()).find((d) => d.slug === slug);
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const [d, s] = await Promise.all([find((await params).slug), getSettings()]);
+  const [d, s] = await Promise.all([find((await params).route), getSettings()]);
   if (!d) return {};
   const c = cityOf(s), k = routeKeyword(c, d.name);
   const about = [d.distanceKm && `${d.distanceKm} km`, d.travelTime].filter(Boolean).join(", ");
-  return pageMetadata(`${routeName(s.booking.baseCity, d.name)} Taxi`, `Book a ${k}${about ? ` (${about})` : ""}. See one-way fares for every car, the best time to go and the top places to visit in ${d.name}.`, `/destinations/${d.slug}`, d.image,
+  return pageMetadata(`${routeName(s.booking.baseCity, d.name)} Taxi`, `Book a ${k}${about ? ` (${about})` : ""}. See one-way fares for every car, the best time to go and the top places to visit in ${d.name}.`, routePath(d.slug), d.image,
     [k, `${c} to ${d.name} cab`, `${c} to ${d.name} taxi fare`, `${c} to ${d.name} distance`, `places to visit in ${d.name}`]);
 }
 
 export default async function RoutePage({ params }: Props) {
-  const { slug } = await params;
-  const [d, all, s, vehicles, rules] = await Promise.all([find(slug), getDestinations(), getSettings(), getVehicles(), getPricingRules()]);
+  const { route: segment } = await params;
+  const [d, all, s, vehicles, rules] = await Promise.all([find(segment), getDestinations(), getSettings(), getVehicles(), getPricingRules()]);
   if (!d) notFound();
   const base = s.booking.baseCity;
   const route = routeName(base, d.name);
@@ -38,12 +43,12 @@ export default async function RoutePage({ params }: Props) {
   const others = [...all.slice(at + 1), ...all.slice(0, at)].slice(0, 3);
   const keyword = routeKeyword(cityOf(s), d.name);
   const message = `Hello ${s.company.name}, I would like to book a taxi${base ? ` from ${base}` : ""} to ${d.name}.\nDate: \nPickup time: \nPassengers: `;
-  const bookUrl = (category?: string) => `/booking?drop=${encodeURIComponent(d.name)}${category ? `&category=${encodeURIComponent(category)}` : ""}`;
+  const bookUrl = (category?: string) => `${PATHS.booking}?drop=${encodeURIComponent(d.name)}${category ? `&category=${encodeURIComponent(category)}` : ""}`;
 
   const fares = routeFares(d, vehicles, rules, s);
   const guide = routeGuide(s, d, fares);
   const jsonLd = {
-    "@context": "https://schema.org", "@type": "Service", serviceType: "Taxi", name: keyword, description: d.summary, url: `${SITE_URL}/destinations/${d.slug}`,
+    "@context": "https://schema.org", "@type": "Service", serviceType: "Taxi", name: keyword, description: d.summary, url: `${SITE_URL}${routePath(d.slug)}`,
     provider: { "@type": "TaxiService", "@id": `${SITE_URL}/#business`, name: s.company.name }, areaServed: [cityOf(s), d.name],
     ...(fares.length && { offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: Math.min(...fares.map((f) => f.total)), highPrice: Math.max(...fares.map((f) => f.total)), offerCount: fares.length } }),
   };
@@ -56,7 +61,7 @@ export default async function RoutePage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageHero title={`${route} taxi`} text={d.summary} image={d.image} trail={[["Routes", "/destinations"], [d.name, `/destinations/${d.slug}`]]}>
+      <PageHero title={`${route} taxi`} text={d.summary} image={d.image} trail={[["Routes", PATHS.destinations], [d.name, routePath(d.slug)]]}>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href={bookUrl()} className="btn btn-light">Book online</Link>
           <ContactActions settings={s} message={message} className="btn-ghost-light max-lg:hidden" />

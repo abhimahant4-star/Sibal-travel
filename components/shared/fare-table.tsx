@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { routePath } from "@/lib/paths";
 import { routeFares } from "@/lib/route-fares";
 import type { Destination, PricingRule, SiteSettings, Vehicle } from "@/lib/types";
 import { cn, formatINR } from "@/lib/utils";
@@ -30,7 +31,7 @@ export function FareTable({ routes, vehicles, rules, settings: s, caption }: { r
             {rows.map(({ d, fares }) => (
               <tr key={d._id} className="relative transition-colors hover:bg-mint/60">
                 <th scope="row" className="px-4 py-3.5 font-semibold sm:px-6">
-                  <Link href={`/destinations/${d.slug}`} className="after:absolute after:inset-0 hover:text-brand">{s.booking.baseCity && <span className="max-sm:hidden">{s.booking.baseCity} to </span>}{d.name}</Link>
+                  <Link href={routePath(d.slug)} className="after:absolute after:inset-0 hover:text-brand">{s.booking.baseCity && <span className="max-sm:hidden">{s.booking.baseCity} to </span>}{d.name}</Link>
                   <span className="block text-sm font-normal text-slate">{d.distanceKm} km<span className="lg:hidden">{d.travelTime && `, ${d.travelTime}`}</span></span>
                 </th>
                 <td className="px-4 py-3.5 text-slate max-lg:hidden">{d.travelTime}</td>

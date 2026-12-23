@@ -4,13 +4,14 @@ import { Guide } from "@/components/shared/guide";
 import { PageHero } from "@/components/shared/page-hero";
 import { Photo } from "@/components/shared/photo";
 import { getDestinations, getSettings, getVehicles } from "@/lib/data";
+import { PATHS } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
 import { aboutGuide, cityOf } from "@/lib/seo-copy";
 import { unsplash } from "@/lib/settings-defaults";
 
 export const generateMetadata = async () => {
   const c = cityOf(await getSettings());
-  return pageMetadata(`About Us, a Taxi Company in ${c}`, `Meet the taxi company in ${c} for local rides, airport transfers and outstation trips. How we work, what we offer and why travellers trust us.`, "/about", undefined, [`taxi company in ${c}`, `travel company in ${c}`, `taxi operator ${c}`]);
+  return pageMetadata(`About Us, a Taxi Company in ${c}`, `Meet the taxi company in ${c} for local rides, airport transfers and outstation trips. How we work, what we offer and why travellers trust us.`, PATHS.about, undefined, [`taxi company in ${c}`, `travel company in ${c}`, `taxi operator ${c}`]);
 };
 
 export default async function About() {
@@ -20,7 +21,7 @@ export default async function About() {
   const facts = [[routes.length, "routes with fares and guides"], [new Set(vehicles.map((v) => v.category)).size, "types of vehicle"], [farthest, `km on our longest listed route`]].filter(([n]) => n);
   return (
     <>
-      <PageHero title={`About ${s.company.name}`} text={`A taxi company in ${city} for local rides, airport transfers and outstation trips.`} trail={[["About", "/about"]]} image={unsplash("1464822759023-fed622ff2c3b", 2000)} />
+      <PageHero title={`About ${s.company.name}`} text={`A taxi company in ${city} for local rides, airport transfers and outstation trips.`} trail={[["About", PATHS.about]]} image={unsplash("1464822759023-fed622ff2c3b", 2000)} />
       <section className="band">
         <div className="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div><h2 className="h2">Who we are</h2><p className="mt-5 text-lg leading-relaxed whitespace-pre-line text-slate">{about.intro}</p>

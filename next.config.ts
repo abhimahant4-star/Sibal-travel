@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PATHS, postPath, routePath } from "./lib/paths";
 
 const dev = process.env.NODE_ENV !== "production";
 const csp = [
@@ -20,6 +21,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }, { protocol: "https", hostname: "thumb.wikimedia.org" }, { protocol: "https", hostname: "upload.wikimedia.org" }] },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
+  // The first version of the site used short addresses. Links and search results may still point to them.
+  async redirects() {
+    return [
+      { source: "/destinations/:slug", destination: routePath(":slug"), permanent: true },
+      { source: "/blog/:slug", destination: postPath(":slug"), permanent: true },
+      ...Object.entries(PATHS).map(([old, destination]) => ({ source: `/${old}`, destination, permanent: true })),
+    ];
+  },
   async headers() {
     return [
       {

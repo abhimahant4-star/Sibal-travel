@@ -1,5 +1,6 @@
 import { ArrowRight, Fuel, Luggage, Snowflake, Users } from "lucide-react";
 import Link from "next/link";
+import { PATHS, routePath } from "@/lib/paths";
 import type { Destination, PublicTestimonial, Service, Vehicle } from "@/lib/types";
 import { cn, formatDate, formatINR } from "@/lib/utils";
 import { Avatar } from "./avatar";
@@ -22,7 +23,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <p className="mt-2 flex-1 leading-relaxed text-slate">{service.description}</p>
         <div className="mt-5 flex items-center justify-between gap-3">
           <Price value={service.startingPrice} />
-          <Link href={service.isEnquiry ? "/contact?topic=package" : `/booking?trip=${service.tripType}`} aria-label={`${service.isEnquiry ? "Enquire about" : "Book"} ${service.title}`}
+          <Link href={service.isEnquiry ? `${PATHS.contact}?topic=package` : `${PATHS.booking}?trip=${service.tripType}`} aria-label={`${service.isEnquiry ? "Enquire about" : "Book"} ${service.title}`}
             className="btn btn-primary btn-sm shrink-0">{service.isEnquiry ? "Enquire" : "Book"}</Link>
         </div>
       </div>
@@ -54,7 +55,7 @@ export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
         </ul>
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
           <Price value={v.startingPrice} />
-          {v.isAvailable && <Link href={`/booking?vehicle=${v._id}`} aria-label={`Book ${v.name}`} className="btn btn-primary btn-sm shrink-0">Book now</Link>}
+          {v.isAvailable && <Link href={`${PATHS.booking}?vehicle=${v._id}`} aria-label={`Book ${v.name}`} className="btn btn-primary btn-sm shrink-0">Book now</Link>}
         </div>
       </div>
     </article>
@@ -69,7 +70,7 @@ export function DestinationCard({ destination: d, from, large }: { destination: 
       {d.distanceKm && <span className="absolute top-4 right-4 rounded-full bg-white px-3 py-1 text-sm font-bold text-brand tabular-nums">{d.distanceKm} km</span>}
       <div className="p-5">
         <h3 className={cn("font-bold", large ? "text-3xl" : "text-2xl")}>
-          <Link href={`/destinations/${d.slug}`} className="after:absolute after:inset-0">{from && <span className="block font-sans text-base font-medium">{from} to </span>}{d.name}</Link>
+          <Link href={routePath(d.slug)} className="after:absolute after:inset-0">{from && <span className="block font-sans text-base font-medium">{from} to </span>}{d.name}</Link>
         </h3>
         <p className="font-medium text-white/90">{d.travelTime || d.region}</p>
         {d.summary && <p className={cn("mt-2 text-white/90", !large && "line-clamp-2")}>{d.summary}</p>}

@@ -15,6 +15,7 @@ import { Photo } from "@/components/shared/photo";
 import { Reveal } from "@/components/shared/reveal";
 import { VEHICLE_CATEGORIES } from "@/lib/constants";
 import { getDestinations, getFaqs, getPricingRules, getServices, getSettings, getTestimonials, getVehicles } from "@/lib/data";
+import { PATHS } from "@/lib/paths";
 import { faqData, pageMetadata, SITE_URL } from "@/lib/seo";
 import { cityOf, homeGuide } from "@/lib/seo-copy";
 import { cn, formatINR, todayIST } from "@/lib/utils";
@@ -72,7 +73,7 @@ export default async function Home() {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/95 sm:text-xl">{s.hero.subtitle}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/destinations" className="btn btn-light">See routes and fares</Link>
+              <Link href={PATHS.destinations} className="btn btn-light">See routes and fares</Link>
               {/* Phones and tablets have these in the bar at the bottom of the screen. */}
               <ContactActions settings={s} className="btn-ghost-light max-lg:hidden" />
             </div>
@@ -85,7 +86,7 @@ export default async function Home() {
       {popular.length > 0 && (
         <section className="band">
           <div className="shell">
-            <Head title={`Popular ${city} taxi routes`} text="See the fare, the drive time and the best places to visit." more={<More href="/destinations">All {destinations.length} routes</More>} />
+            <Head title={`Popular ${city} taxi routes`} text="See the fare, the drive time and the best places to visit." more={<More href={PATHS.destinations}>All {destinations.length} routes</More>} />
             <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
               {popular.map((d, i) => (
                 <div key={d._id} className={cn(i === 0 && "sm:col-span-2 lg:row-span-2")}><DestinationCard destination={d} from={s.booking.baseCity} large={i === 0} /></div>
@@ -97,7 +98,7 @@ export default async function Home() {
 
       <section className="band bg-mist">
         <div className="shell">
-          <Head title={`${city} taxi fares`} text="Live one-way estimates. Pick a route to see every type of car." more={<More href="/destinations">Compare all fares</More>} />
+          <Head title={`${city} taxi fares`} text="Live one-way estimates. Pick a route to see every type of car." more={<More href={PATHS.destinations}>Compare all fares</More>} />
           <FareTable routes={destinations.slice(0, 8)} vehicles={vehicles} rules={rules} settings={s} caption={`One-way ${city} taxi fares by route and vehicle`} />
         </div>
       </section>
@@ -109,7 +110,7 @@ export default async function Home() {
               <h2 className="h2">A ride for every kind of trip</h2>
               <p className="lede">From an hour in town to a week on the road.</p>
               <div className="relative mt-7 aspect-16/10 overflow-hidden rounded-3xl rounded-tr-[7rem]"><Photo src={services.find((x) => x.icon === "route")?.image ?? services[0].image} alt="A car on a mountain road in the Himalayas" sizes="(min-width:1024px) 40vw, 100vw" /></div>
-              <div className="mt-5"><More href="/services">All services</More></div>
+              <div className="mt-5"><More href={PATHS.services}>All services</More></div>
             </div>
             <ul className="divide-y divide-line border-y border-line">
               {services.slice(0, 8).map((x) => {
@@ -118,7 +119,7 @@ export default async function Home() {
                   <li key={x._id} className="group relative flex items-center gap-4 py-4.5 sm:gap-5">
                     <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint text-brand transition-colors group-hover:bg-brand group-hover:text-white"><Icon className="size-5.5" aria-hidden /></span>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-lg font-bold"><Link href={x.isEnquiry ? "/contact?topic=package" : `/booking?trip=${x.tripType}`} className="after:absolute after:inset-0 group-hover:text-brand">{x.title}</Link></h3>
+                      <h3 className="text-lg font-bold"><Link href={x.isEnquiry ? `${PATHS.contact}?topic=package` : `${PATHS.booking}?trip=${x.tripType}`} className="after:absolute after:inset-0 group-hover:text-brand">{x.title}</Link></h3>
                       <p className="mt-0.5 leading-relaxed text-slate">{x.description}</p>
                     </div>
                     <span className="shrink-0 text-right text-sm text-slate max-sm:hidden">{x.startingPrice ? <>From <span className="block font-display text-lg font-bold text-ink">{formatINR(x.startingPrice)}</span></> : "On request"}</span>
@@ -134,7 +135,7 @@ export default async function Home() {
       {fleet.length > 0 && (
         <section className="band bg-mist">
           <div className="shell">
-            <Head title={`Choose your ${city} taxi`} text="Match the car to your group, your bags and the road." more={<More href="/fleet">Full fleet</More>} />
+            <Head title={`Choose your ${city} taxi`} text="Match the car to your group, your bags and the road." more={<More href={PATHS.fleet}>Full fleet</More>} />
             <Reveal className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{fleet.map((v) => <VehicleCard key={v._id} vehicle={v} />)}</Reveal>
           </div>
         </section>
@@ -177,7 +178,7 @@ export default async function Home() {
           <div className="shell">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
               <div><h2 className="h2">{testimonials.length ? "What our customers say" : "Travelled with us?"}</h2>{!testimonials.length && <p className="lede">Tell others about your trip.</p>}</div>
-              <div className="flex flex-wrap items-center gap-6">{testimonials.length > 0 && <More href="/reviews">All reviews</More>}<Link href="/reviews#write" className="btn btn-primary">Write a review</Link></div>
+              <div className="flex flex-wrap items-center gap-6">{testimonials.length > 0 && <More href={PATHS.reviews}>All reviews</More>}<Link href={`${PATHS.reviews}#write`} className="btn btn-primary">Write a review</Link></div>
             </div>
             {testimonials.length > 0 && <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{testimonials.slice(0, 6).map((t) => <TestimonialCard key={t._id} t={t} />)}</div>}
           </div>
@@ -190,7 +191,7 @@ export default async function Home() {
         <section className="band bg-mist" id="faqs">
           <JsonLd data={faqData(faqs)} />
           <div className="shell grid gap-10 lg:grid-cols-[1fr_1.7fr]">
-            <div><h2 className="h2">Questions, answered</h2><p className="lede">Something else on your mind? <Link href="/contact" className="font-semibold text-brand underline">Ask us</Link>.</p></div>
+            <div><h2 className="h2">Questions, answered</h2><p className="lede">Something else on your mind? <Link href={PATHS.contact} className="font-semibold text-brand underline">Ask us</Link>.</p></div>
             <FaqList faqs={faqs} />
           </div>
         </section>

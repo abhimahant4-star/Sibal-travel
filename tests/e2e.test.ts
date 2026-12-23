@@ -71,10 +71,10 @@ describe("public pages", () => {
     const routes = await col("destinations").find({ isPublished: true }).toArray();
     const posts = await col("blogposts").find({ isPublished: true }).toArray();
     const pages: [string, string][] = [
-      ["/", "Patiala taxi"], ["/about", "taxi company in Patiala"], ["/services", "taxi service in Patiala"], ["/fleet", "car rental in Patiala"], ["/destinations", "taxi from Patiala"],
-      ["/blog", "road trips from Patiala"], ["/reviews", "Sibal Travel reviews"], ["/contact", "taxi in Patiala"], ["/booking", "taxi booking in Patiala"],
-      ...routes.map((r): [string, string] => [`/destinations/${r.slug}`, `Patiala to ${r.name} taxi`]),
-      ...posts.map((p): [string, string] => [`/blog/${p.slug}`, p.keyword]),
+      ["/", "Patiala taxi"], ["/taxi-company-in-patiala", "taxi company in Patiala"], ["/taxi-service-in-patiala", "taxi service in Patiala"], ["/car-rental-in-patiala", "car rental in Patiala"], ["/outstation-taxi-from-patiala", "taxi from Patiala"],
+      ["/patiala-travel-blog", "road trips from Patiala"], ["/patiala-taxi-reviews", "Sibal Travel reviews"], ["/contact-taxi-in-patiala", "taxi in Patiala"], ["/patiala-taxi-booking", "taxi booking in Patiala"],
+      ...routes.map((r): [string, string] => [`/patiala-to-${r.slug}-taxi`, `Patiala to ${r.name} taxi`]),
+      ...posts.map((p): [string, string] => [`/patiala-travel-blog/${p.slug}`, p.keyword]),
     ];
     const titles = new Set<string>();
     const report: string[] = [], few: string[] = [];
@@ -96,14 +96,25 @@ describe("public pages", () => {
     assert.deepEqual(few, []);
   });
   test("all pages render, unknown pages are 404", async () => {
-    const paths = ["/", "/about", "/services", "/fleet", "/fleet?category=SUV", "/destinations", "/destinations?q=zzz", "/destinations/agra", "/contact", "/reviews", "/blog", "/blog/one-way-round-trip-or-local-rental", "/booking", "/sitemap.xml", "/robots.txt", "/admin/login"];
+    const paths = ["/", "/taxi-company-in-patiala", "/taxi-service-in-patiala", "/car-rental-in-patiala", "/car-rental-in-patiala?category=SUV", "/outstation-taxi-from-patiala", "/outstation-taxi-from-patiala?q=zzz", "/patiala-to-agra-taxi", "/contact-taxi-in-patiala", "/patiala-taxi-reviews", "/patiala-travel-blog", "/patiala-travel-blog/one-way-round-trip-or-local-rental", "/patiala-taxi-booking", "/sitemap.xml", "/robots.txt", "/admin/login"];
     const results = await Promise.all(paths.map((p) => call(p)));
     results.forEach((r, i) => assert.equal(r.status, 200, paths[i]));
     assert.equal((await call("/nope")).status, 404);
-    assert.equal((await call("/destinations/nope")).status, 404);
+    assert.equal((await call("/patiala-to-nope-taxi")).status, 404);
+  });
+  test("old short addresses redirect for good", async () => {
+    const moved = { "/services?a=1": "/taxi-service-in-patiala?a=1", "/destinations": "/outstation-taxi-from-patiala", "/destinations/agra": "/patiala-to-agra-taxi", "/blog/one-way-round-trip-or-local-rental": "/patiala-travel-blog/one-way-round-trip-or-local-rental", "/booking": "/patiala-taxi-booking" };
+    for (const [from, to] of Object.entries(moved)) {
+      const r = await fetch(BASE + from, { redirect: "manual" });
+      assert.equal(r.status, 308, from);
+      assert.equal((r.headers.get("location") ?? "").replace(BASE, ""), to);
+    }
+    const sitemap = (await call("/sitemap.xml")).body.text;
+    assert.match(sitemap, /\/patiala-to-agra-taxi</);
+    assert.ok(!sitemap.includes("/destinations"));
   });
   test("metadata and security headers", async () => {
-    const { body, headers } = await call("/destinations/agra");
+    const { body, headers } = await call("/patiala-to-agra-taxi");
     assert.match(body.text, /<title>Patiala to Agra Taxi \| Sibal Travel<\/title>/);
     assert.match(body.text, /property="og:image"/);
     assert.match(headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
@@ -114,7 +125,7 @@ describe("routes from Patiala", () => {
   test("every route page shows its places and live fares", async () => {
     const routes = await col("destinations").find().toArray();
     assert.ok(routes.length >= 10);
-    const pages = await Promise.all(routes.map((r) => call(`/destinations/${r.slug}`)));
+    const pages = await Promise.all(routes.map((r) => call(`/patiala-to-${r.slug}-taxi`)));
     pages.forEach((p, i) => {
       assert.equal(p.status, 200, routes[i].name);
       assert.ok(routes[i].places.length >= 4 && p.body.text.includes(`Best places to visit in <!-- -->${routes[i].name}`), routes[i].name);
@@ -124,10 +135,10 @@ describe("routes from Patiala", () => {
   });
   test("call and WhatsApp buttons follow the saved numbers", async () => {
     const save = (phone: string, whatsapp: string) => as(owner)("/api/admin/settings", "PATCH", { section: "contact", data: { phone, whatsapp, email: "", address: "", mapQuery: "", hours: "" } });
-    const before = (await call("/destinations/shimla")).body.text;
+    const before = (await call("/patiala-to-shimla-taxi")).body.text;
     assert.ok(!before.includes("wa.me/") && !before.includes("tel:"));
     assert.equal((await save("+91 90000 00000", "9000000001")).status, 200);
-    const page = (await call("/destinations/shimla")).body.text;
+    const page = (await call("/patiala-to-shimla-taxi")).body.text;
     assert.match(page, /href="tel:\+919000000000"/);
     assert.match(page, /wa\.me\/919000000001\?text=[^"]*Patiala%20to%20Shimla/);
     assert.equal((await save("", "")).status, 200);
@@ -138,7 +149,7 @@ describe("routes from Patiala", () => {
     const bad = await as(manager)(url, "PUT", { ...kasauli, places: [{ name: "", text: "x" }] });
     assert.deepEqual([bad.status, bad.body.errors["places.0.name"]], [422, "Enter the name of the place"]);
     assert.equal((await as(manager)(url, "PUT", { ...kasauli, places: [...kasauli.places, { name: "Sunset Point", text: "Evening views." }] })).status, 200);
-    assert.match((await call("/destinations/kasauli")).body.text, /Sunset Point/);
+    assert.match((await call("/patiala-to-kasauli-taxi")).body.text, /Sunset Point/);
   });
 });
 
@@ -279,7 +290,7 @@ describe("admin work", () => {
     };
     const files = () => col("media").countDocuments();
     const start = await files();
-    const shown = async () => (await Promise.all(["/reviews", "/"].map((p) => call(p)))).map((r) => r.body.text);
+    const shown = async () => (await Promise.all(["/patiala-taxi-reviews", "/"].map((p) => call(p)))).map((r) => r.body.text);
     assert.equal((await post({ ...review, rating: 0 }, png)).body.errors.rating, "Choose a rating");
     assert.equal((await post({ ...review, website: "spam" }, png)).status, 400);
     assert.equal((await post(review, Buffer.from("not an image"))).status, 422);
@@ -322,12 +333,12 @@ describe("admin work", () => {
   });
   test("content changes show on the public site at once", async () => {
     const o = as(owner);
-    await call("/fleet");
+    await call("/car-rental-in-patiala");
     const v = { name: "Zephyr Test Car", category: "SUV", passengers: 5 };
     const { id } = (await o("/api/admin/content/vehicles", "POST", v)).body;
-    assert.match((await call("/fleet")).body.text, /Zephyr Test Car/);
+    assert.match((await call("/car-rental-in-patiala")).body.text, /Zephyr Test Car/);
     await o(`/api/admin/content/vehicles/${id}`, "PATCH", { isActive: false });
-    assert.ok(!(await call("/fleet")).body.text.includes("Zephyr Test Car"));
+    assert.ok(!(await call("/car-rental-in-patiala")).body.text.includes("Zephyr Test Car"));
     assert.equal((await o(`/api/admin/content/vehicles/${id}`, "PUT", { ...v, image: "https://evil.example/x.png" })).status, 422);
     assert.equal((await o(`/api/admin/content/vehicles/${id}`, "DELETE")).status, 200);
     const contact = { phone: "+91 98765 00000", whatsapp: "9876500000", email: "", address: "", mapQuery: "", hours: "" };
@@ -356,16 +367,16 @@ describe("admin work", () => {
     assert.equal((await call("/api/admin/content/blog", "POST", post)).status, 401);
     assert.equal((await o("/api/admin/content/blog", "POST", { title: "x", content: "" })).status, 422);
     const { id } = (await o("/api/admin/content/blog", "POST", post)).body;
-    const url = "/blog/zephyr-valley-guide";
+    const url = "/patiala-travel-blog/zephyr-valley-guide";
     assert.equal((await call(url)).status, 404);
-    assert.ok(!(await call("/blog")).body.text.includes("Zephyr Valley"));
+    assert.ok(!(await call("/patiala-travel-blog")).body.text.includes("Zephyr Valley"));
     await o(`/api/admin/content/blog/${id}`, "PATCH", { isPublished: true });
     const page = await call(url);
     assert.equal(page.status, 200);
     assert.match(page.body.text, /<h2[^>]*>.*?Best time/);
     assert.match(page.body.text, /<strong[^>]*>March/);
     assert.ok(!/href="javascript:|<img src=x/i.test(page.body.text));
-    assert.match((await call("/blog?category=Guides")).body.text, /Zephyr Valley Guide/);
+    assert.match((await call("/patiala-travel-blog?category=Guides")).body.text, /Zephyr Valley Guide/);
     assert.match((await call("/sitemap.xml")).body.text, /zephyr-valley-guide/);
     const first = await col("blogposts").findOne({ slug: "zephyr-valley-guide" });
     assert.ok(first?.publishedAt && first.excerpt.startsWith("Intro text."));

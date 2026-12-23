@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PATHS } from "@/lib/paths";
 import type { SiteSettings } from "@/lib/types";
 import { ContactActions } from "./contact-actions";
 
@@ -15,9 +16,9 @@ export function BookingCta({ settings }: { settings: SiteSettings }) {
         <h2 className="h2 max-w-xl">Tell us where you are going.</h2>
         <p className="mt-3 max-w-lg text-lg text-white/90">See the fare first, then send your request. We confirm every booking personally.</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/booking" className="btn btn-light">Book your ride</Link>
+          <Link href={PATHS.booking} className="btn btn-light">Book your ride</Link>
           <ContactActions settings={settings} className="btn-ghost-light bg-brand" />
-          {!whatsapp && !phone && <Link href="/contact" className="btn btn-ghost-light bg-brand">Contact us</Link>}
+          {!whatsapp && !phone && <Link href={PATHS.contact} className="btn btn-ghost-light bg-brand">Contact us</Link>}
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/nav";
+import { isRoutePath, PATHS } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 
 export function Header({ logo, name, phone }: { logo: string; name: string; phone: string }) {
@@ -14,7 +15,7 @@ export function Header({ logo, name, phone }: { logo: string; name: string; phon
   // Remember where the menu was opened, so navigating closes it.
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === pathname;
-  const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const active = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) || (href === PATHS.destinations && isRoutePath(pathname));
 
   useEffect(() => {
     if (!open) return;
@@ -38,12 +39,7 @@ export function Header({ logo, name, phone }: { logo: string; name: string; phon
           ))}
         </nav>
         <div className="flex items-center gap-1 sm:gap-3">
-          {phone && (
-            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="hidden items-center gap-2 font-semibold whitespace-nowrap text-brand hover:underline xl:flex">
-              <Phone className="size-4" aria-hidden />{phone}
-            </a>
-          )}
-          <Link href="/booking" className="btn btn-primary px-4 whitespace-nowrap max-sm:text-sm sm:px-5">Book a ride</Link>
+          <Link href={PATHS.booking} className="btn btn-primary px-4 whitespace-nowrap max-sm:text-sm sm:px-5">Book a ride</Link>
           <button type="button" className="grid size-11 place-items-center rounded-full hover:bg-mint lg:hidden"
             aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpenAt(open ? null : pathname)}>
             {open ? <X aria-hidden /> : <Menu aria-hidden />}
@@ -53,7 +49,7 @@ export function Header({ logo, name, phone }: { logo: string; name: string; phon
       <AnimatePresence>
         {open && (
           <motion.nav id="mobile-menu" aria-label="Mobile" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.22 }}
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-white sm:max-h-[calc(100dvh-4.5rem)] lg:hidden">
+            className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-t border-line bg-white sm:max-h-[calc(100dvh-7.5rem)] lg:hidden">
             <ul className="shell py-3 sm:grid sm:grid-cols-2 sm:gap-x-3">
               {NAV.map(([href, label]) => (
                 <li key={href}>

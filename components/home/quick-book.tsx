@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { TRIP_LABELS, TRIP_TYPES, type TripType } from "@/lib/constants";
+import { PATHS } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 
 /** Starts a booking: carries what was typed to the full form, where the fare is worked out. */
@@ -16,7 +17,7 @@ export function QuickBook({ today, categories, places, from }: { today: string; 
     e.preventDefault();
     const q = new URLSearchParams({ trip });
     for (const [k, v] of new FormData(e.currentTarget)) if (typeof v === "string" && v && k !== "trip") q.set(k, v);
-    router.push(`/booking?${q}`);
+    router.push(`${PATHS.booking}?${q}`);
   }
 
   return (

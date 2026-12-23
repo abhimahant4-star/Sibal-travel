@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandIcon } from "@/components/shared/icons";
 import { NAV } from "@/lib/nav";
+import { PATHS, routePath } from "@/lib/paths";
 import type { Destination, Service, SiteSettings } from "@/lib/types";
 import { routeName, whatsappLink } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ export function Footer({ settings, services, routes }: { settings: SiteSettings;
         <div>
           <h2 className={heading}>Services</h2>
           <ul className="mt-2 lg:mt-4 lg:space-y-2.5">
-            {services.slice(0, 6).map((s) => <li key={s._id}><Link href={`/services#${s._id}`} className={link}>{s.title}</Link></li>)}
+            {services.slice(0, 6).map((s) => <li key={s._id}><Link href={`${PATHS.services}#${s._id}`} className={link}>{s.title}</Link></li>)}
           </ul>
         </div>
         <div className="max-sm:col-span-2">
@@ -50,7 +51,7 @@ export function Footer({ settings, services, routes }: { settings: SiteSettings;
             {contact.email && <li><Mail aria-hidden /><a className={`${link} break-all`} href={`mailto:${contact.email}`}>{contact.email}</a></li>}
             {contact.address && <li><MapPin aria-hidden /><span className="whitespace-pre-line">{contact.address}</span></li>}
             {contact.hours && <li><Clock aria-hidden /><span className="whitespace-pre-line">{contact.hours}</span></li>}
-            <li><Link href="/contact" className="btn btn-ghost-light btn-sm mt-1">Send an enquiry</Link></li>
+            <li><Link href={PATHS.contact} className="btn btn-ghost-light btn-sm mt-1">Send an enquiry</Link></li>
           </ul>
         </div>
       </div>
@@ -58,7 +59,7 @@ export function Footer({ settings, services, routes }: { settings: SiteSettings;
         <nav aria-label="Taxi routes" className="shell border-t border-white/15 py-8">
           <h2 className={heading}>Taxi routes{settings.booking.baseCity && ` from ${settings.booking.baseCity}`}</h2>
           <ul className="mt-2 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:mt-4 lg:grid-cols-5 lg:gap-y-2">
-            {routes.slice(0, 20).map((d) => <li key={d._id}><Link href={`/destinations/${d.slug}`} className={link}>{routeName(settings.booking.baseCity, d.name)}</Link></li>)}
+            {routes.slice(0, 20).map((d) => <li key={d._id}><Link href={routePath(d.slug)} className={link}>{routeName(settings.booking.baseCity, d.name)}</Link></li>)}
           </ul>
         </nav>
       )}

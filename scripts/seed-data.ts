@@ -80,9 +80,9 @@ This guide covers where to go, what to pack and when to leave on a road trip fro
 
 ## Pick the right destination
 
-For a first road trip from Patiala with children or older relatives, choose somewhere close, such as [Kasauli](/destinations/kasauli) or [Shimla](/destinations/shimla). You arrive with energy left for an evening walk.
+For a first road trip from Patiala with children or older relatives, choose somewhere close, such as [Kasauli](/patiala-to-kasauli-taxi) or [Shimla](/patiala-to-shimla-taxi). You arrive with energy left for an evening walk.
 
-With three days or more, a road trip from Patiala to [Manali](/destinations/manali) or [Dharamshala](/destinations/dharamshala) is worth the longer drive. Keep at least two nights there, so that you are not back in the car the next morning.
+With three days or more, a road trip from Patiala to [Manali](/patiala-to-manali-taxi) or [Dharamshala](/patiala-to-dharamshala-taxi) is worth the longer drive. Keep at least two nights there, so that you are not back in the car the next morning.
 
 ## Before you leave
 
@@ -112,11 +112,11 @@ March to June is the easiest season for a road trip from Patiala to the hills. D
 
 Driving yourself gives you freedom, but the person at the wheel sees little of the view. On a road trip from Patiala with a driver, everybody can rest, and nobody has to handle hill bends after dark.
 
-If you want the same car for sightseeing, book a round trip. If you plan to stay for a week, two one-way bookings may suit you better. Our guide to [one way, round trip and local rental](/blog/one-way-round-trip-or-local-rental) explains the difference.
+If you want the same car for sightseeing, book a round trip. If you plan to stay for a week, two one-way bookings may suit you better. Our guide to [one way, round trip and local rental](/patiala-travel-blog/one-way-round-trip-or-local-rental) explains the difference.
 
 ## Ready to go?
 
-Compare [routes and fares](/destinations) for your next road trip from Patiala, or [book your ride](/booking) and see the estimate in a few minutes.`,
+Compare [routes and fares](/outstation-taxi-from-patiala) for your next road trip from Patiala, or [book your ride](/patiala-taxi-booking) and see the estimate in a few minutes.`,
   },
   {
     title: "One way taxi, round trip or local rental: which should you book?", slug: "one-way-round-trip-or-local-rental", category: "Booking help", keyword: "one way taxi", image: "/cars/dzire-side.webp",
@@ -148,7 +148,7 @@ A local rental is made for a day of errands, meetings or sightseeing. You book b
 
 ## An example
 
-Think of a family going from [Patiala to Delhi](/destinations/delhi). For a flight abroad, a one way taxi is enough. For a wedding with two nights in the city, a round trip keeps the car close by. For a day of shopping in Patiala before the trip, a local rental does the job.
+Think of a family going from [Patiala to Delhi](/patiala-to-delhi-taxi). For a flight abroad, a one way taxi is enough. For a wedding with two nights in the city, a round trip keeps the car close by. For a day of shopping in Patiala before the trip, a local rental does the job.
 
 ## What can change the fare
 
@@ -164,6 +164,6 @@ Whether you book a one way taxi or a round trip, the same things affect the pric
 
 Take a one way taxi if you are staying on, a round trip if you are coming back soon, and a local rental if you are not leaving town.
 
-Still not sure? [Ask us](/contact) and we will suggest the better option, or [open the booking form](/booking) to check the fare for a one way taxi now.`,
+Still not sure? [Ask us](/contact-taxi-in-patiala) and we will suggest the better option, or [open the booking form](/patiala-taxi-booking) to check the fare for a one way taxi now.`,
   },
 ];

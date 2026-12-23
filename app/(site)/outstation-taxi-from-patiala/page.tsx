@@ -8,13 +8,14 @@ import { PageHero } from "@/components/shared/page-hero";
 import { Pagination } from "@/components/shared/pagination";
 import { EmptyState } from "@/components/shared/states";
 import { getDestinations, getPricingRules, getSettings, getVehicles } from "@/lib/data";
+import { PATHS } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
 import { cityOf, routesGuide } from "@/lib/seo-copy";
 import { unsplash } from "@/lib/settings-defaults";
 
 export const generateMetadata = async () => {
   const c = cityOf(await getSettings());
-  return pageMetadata(`Outstation Taxi from ${c}: Routes and Fares`, `Book an outstation taxi from ${c}. Compare fares, distances and drive times for every route, with the best places to visit at each stop.`, "/destinations", undefined, [`taxi from ${c}`, `outstation taxi from ${c}`, `one way taxi from ${c}`, `${c} taxi fare`]);
+  return pageMetadata(`Outstation Taxi from ${c}: Routes and Fares`, `Book an outstation taxi from ${c}. Compare fares, distances and drive times for every route, with the best places to visit at each stop.`, PATHS.destinations, undefined, [`taxi from ${c}`, `outstation taxi from ${c}`, `one way taxi from ${c}`, `${c} taxi fare`]);
 };
 const PER_PAGE = 15;
 
@@ -27,8 +28,8 @@ export default async function Destinations({ searchParams }: { searchParams: Pro
   const page = Math.min(pages, Math.max(1, Number.parseInt(String(params.page)) || 1));
   return (
     <>
-      <PageHero title={`Outstation taxi from ${city}`} text="Pick a route to see the fare, the drive time and the best places to visit." trail={[["Routes", "/destinations"]]} image={unsplash("1501785888041-af3ef285b470", 2000)}>
-        <form action="/destinations" role="search" className="mt-8 flex max-w-lg gap-2 rounded-full bg-white p-1.5">
+      <PageHero title={`Outstation taxi from ${city}`} text="Pick a route to see the fare, the drive time and the best places to visit." trail={[["Routes", PATHS.destinations]]} image={unsplash("1501785888041-af3ef285b470", 2000)}>
+        <form action={PATHS.destinations} role="search" className="mt-8 flex max-w-lg gap-2 rounded-full bg-white p-1.5">
           <label htmlFor="dest-q" className="sr-only">Search routes</label>
           <input id="dest-q" name="q" type="search" defaultValue={q} placeholder="Place or region" className="min-w-0 flex-1 rounded-full px-4 text-ink placeholder:text-slate" />
           <button className="btn btn-primary shrink-0 max-sm:px-4"><Search className="size-4" aria-hidden /><span className="max-sm:sr-only">Search</span></button>
@@ -40,11 +41,11 @@ export default async function Destinations({ searchParams }: { searchParams: Pro
             <>
               <h2 className="h2 mb-9">{q ? `Results for “${q}”` : `Where to go by taxi from ${city}`}</h2>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{found.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((d) => <div key={d._id} className="h-96"><DestinationCard destination={d} from={s.booking.baseCity} /></div>)}</div>
-              <Pagination page={page} pages={pages} params={{ q }} path="/destinations" />
+              <Pagination page={page} pages={pages} params={{ q }} path={PATHS.destinations} />
             </>
           ) : (
             <EmptyState title={q ? `No routes match “${q}”` : "Routes are being added"} text="We drive to many more places than we list. Tell us where you want to go.">
-              {q && <Link href="/destinations" className="btn btn-outline">Show all</Link>}<Link href="/booking" className="btn btn-primary">Book any route</Link>
+              {q && <Link href={PATHS.destinations} className="btn btn-outline">Show all</Link>}<Link href={PATHS.booking} className="btn btn-primary">Book any route</Link>
             </EmptyState>
           )}
         </div>

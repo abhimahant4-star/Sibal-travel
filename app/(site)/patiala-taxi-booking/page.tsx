@@ -6,13 +6,14 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { EmptyState } from "@/components/shared/states";
 import { TRIP_TYPES, VEHICLE_CATEGORIES } from "@/lib/constants";
 import { getDestinations, getSettings, getVehicles } from "@/lib/data";
+import { PATHS } from "@/lib/paths";
 import { breadcrumbData, pageMetadata } from "@/lib/seo";
 import { bookingGuide, cityOf } from "@/lib/seo-copy";
 import { todayIST } from "@/lib/utils";
 
 export const generateMetadata = async () => {
   const c = cityOf(await getSettings());
-  return pageMetadata(`Online Taxi Booking in ${c}`, `Online taxi booking in ${c}: enter your trip, see the fare estimate and send a request. No account and no payment needed.`, "/booking", undefined, [`taxi booking in ${c}`, `online cab booking ${c}`, `book taxi ${c}`]);
+  return pageMetadata(`Online Taxi Booking in ${c}`, `Online taxi booking in ${c}: enter your trip, see the fare estimate and send a request. No account and no payment needed.`, PATHS.booking, undefined, [`taxi booking in ${c}`, `online cab booking ${c}`, `book taxi ${c}`]);
 };
 
 export default async function BookingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -41,14 +42,14 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-    <JsonLd data={breadcrumbData([["Home", "/"], ["Book", "/booking"]])} />
+    <JsonLd data={breadcrumbData([["Home", "/"], ["Book", PATHS.booking]])} />
     <div className="bg-mist">
       <div className="shell py-10 sm:py-14">
         <h1 className="text-4xl font-bold sm:text-5xl">Taxi booking in {cityOf(s)}</h1>
         <p className="lede">Fill in your trip to see the fare, then send your request. We will contact you to confirm.</p>
         <div className="mb-5 flex md:mt-5 md:mb-9 flex-wrap gap-3"><ContactActions settings={s} message={prefill.drop && `Hello ${s.company.name}, I would like to book a taxi from ${prefill.pickup ?? "my location"} to ${prefill.drop}.`} className="btn-outline bg-white max-lg:hidden" /></div>
         {!s.booking.enabled || !options.length ? (
-          <EmptyState title="Online booking is paused right now" text="Please contact us and we will arrange your trip."><Link href="/contact" className="btn btn-primary">Contact us</Link></EmptyState>
+          <EmptyState title="Online booking is paused right now" text="Please contact us and we will arrange your trip."><Link href={PATHS.contact} className="btn btn-primary">Contact us</Link></EmptyState>
         ) : (
           <BookingForm options={options} places={destinations.map((d) => d.name)} today={todayIST()} prefill={prefill} vehicleName={vehicle?.name} fareNote={s.booking.fareNote} />
         )}

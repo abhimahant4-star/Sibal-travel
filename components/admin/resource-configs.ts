@@ -1,5 +1,6 @@
 import { FUEL_TYPES, PRICING_META, PRICING_TYPES, SERVICE_ICONS, TRIP_LABELS, TRIP_TYPES, VEHICLE_CATEGORIES, type PricingType } from "@/lib/constants";
 import { plainText } from "@/lib/article";
+import { postPath, routePath } from "@/lib/paths";
 import { countPhrase } from "@/lib/seo-copy";
 import { formatDate, formatINR } from "@/lib/utils";
 import type { FieldDef, Values } from "./form-fields";
@@ -42,7 +43,7 @@ export const resourceConfigs: Record<ResourceName, Config> = {
   },
   destinations: {
     singular: "route", image: true,
-    view: (r) => (r.isPublished ? `/destinations/${r.slug}` : null),
+    view: (r) => (r.isPublished ? routePath(String(r.slug)) : null),
     title: (r) => String(r.name),
     subtitle: (r) => [r.region, r.distanceKm ? `${r.distanceKm} km` : "no distance set", price(r.startingPrice)].filter(Boolean).join(", "),
     toggles: [{ name: "isPublished", label: "Published" }],
@@ -109,7 +110,7 @@ export const resourceConfigs: Record<ResourceName, Config> = {
     singular: "post", image: true,
     title: (r) => String(r.title),
     subtitle: (r) => [r.category, r.isPublished ? `Published ${formatDate(r.publishedAt as string | null)}` : "Draft"].filter(Boolean).join(", "),
-    view: (r) => (r.isPublished ? `/blog/${r.slug}` : null),
+    view: (r) => (r.isPublished ? postPath(String(r.slug)) : null),
     toggles: [{ name: "isPublished", label: "Published" }],
     defaults: { title: "", content: "", image: "", excerpt: "", category: "", author: "", keyword: "", isPublished: false },
     fields: () => [

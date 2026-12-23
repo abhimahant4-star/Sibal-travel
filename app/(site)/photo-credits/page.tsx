@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Photo } from "@/components/shared/photo";
+import { PATHS } from "@/lib/paths";
 import { CAR_PHOTOS } from "@/lib/photo-credits";
 import { pageMetadata } from "@/lib/seo";
 
@@ -9,7 +10,7 @@ export default function PhotoCredits() {
   return (
     <div className="shell py-12 sm:py-16">
       <h1 className="h2">Photo credits</h1>
-      <p className="lede">Vehicle photos show the type of car. They come from Wikimedia Commons and have been resized. Photos of places are credited on each <Link href="/destinations" className="font-semibold text-brand underline">route page</Link>.</p>
+      <p className="lede">Vehicle photos show the type of car. They come from Wikimedia Commons and have been resized. Photos of places are credited on each <Link href={PATHS.destinations} className="font-semibold text-brand underline">route page</Link>.</p>
       <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {CAR_PHOTOS.map((p) => (
           <li key={p.src} className="card flex gap-4 p-4">
