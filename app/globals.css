@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-figtree), sans-serif;
+}
+@theme {
+  --color-brand: #075b36;
+  --color-brand-deep: #04402a;
+  --color-leaf: #21a447;
+  --color-mint: #e6f5ea;
+  --color-mist: #f5f8f6;
+  --color-line: #dde6e0;
+  --color-ink: #1d2823;
+  --color-slate: #54635b;
+  --color-danger: #b3261e;
+  --shadow-card: 0 1px 2px rgb(4 64 42 / 0.05), 0 8px 24px -12px rgb(4 64 42 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(4 64 42 / 0.06), 0 24px 48px -20px rgb(4 64 42 / 0.32);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  /* Very large monitors: everything is sized in rem, so the whole layout grows together. */
+  @media (min-width: 2200px) { html { font-size: 112.5%; } }
+  @media (min-width: 2500px) { html { font-size: 125%; } }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; overflow-wrap: break-word; }
+  h1, h2 { font-stretch: 112%; letter-spacing: -0.02em; }
+  p { text-wrap: pretty; overflow-wrap: break-word; }
+  /* iOS gives date and time boxes their own width, which pushes them out of narrow columns. */
+  input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; }
+  ::-webkit-date-and-time-value { text-align: left; }
+  button:not(:disabled), [role="button"], summary, select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 2px; }
+  ::selection { background: #bfe8c9; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .band { @apply py-12 sm:py-16 lg:py-24; }
+  .h2 { @apply text-3xl font-bold leading-tight sm:text-[2.6rem]; }
+  .lede { @apply mt-3 max-w-2xl text-lg leading-relaxed text-slate; }
+
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-55; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-deep; }
+  .btn-light { @apply bg-white text-brand hover:bg-mint; }
+  .btn-outline { @apply border border-line bg-white text-ink hover:border-brand hover:text-brand; }
+  .btn-ghost-light { @apply border border-white/60 text-white hover:bg-white/15; }
+  .btn-danger { @apply bg-danger text-white hover:brightness-90; }
+  /* Below lg the screen is probably touched, so targets are at least 44px tall. */
+  .btn-sm { @apply min-h-11 px-4 py-1.5 text-sm lg:min-h-9; }
+  .tap { @apply max-lg:inline-flex max-lg:min-h-11 max-lg:items-center; }
+
+  .card { @apply overflow-hidden rounded-2xl border border-line bg-white shadow-card; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .input { @apply block min-h-11 w-full rounded-xl border border-[#b9c8bf] bg-white px-3.5 py-2.5 text-base text-ink transition placeholder:text-[#76867d] hover:border-slate focus:border-brand focus:outline-3 focus:outline-offset-0 focus:outline-leaf/30; }
+  .input[aria-invalid="true"] { @apply border-danger focus:outline-danger/20; }
+  .error { @apply mt-1.5 text-sm font-medium text-danger; }
+  .hint { @apply mt-1.5 text-sm text-slate; }
+}
+
+@media print { .no-print { display: none !important; } }
