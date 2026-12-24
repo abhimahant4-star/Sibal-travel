@@ -79,6 +79,8 @@ export type AdminRole = (typeof ADMIN_ROLES)[number];
 export const SERVICE_ICONS = ["car", "route", "plane", "arrow", "repeat", "clock", "camera", "map"] as const;
 
 export const TIME_ZONE = "Asia/Kolkata";
+/** Widths kept ready for our own images. Anything wider gets the original. */
+export const IMAGE_WIDTHS = [480, 960];
 export const IMAGE_HOST = "images.unsplash.com";
 /** Freely licensed photos of places. Each needs its credit shown. */
 export const COMMONS_HOSTS = ["thumb.wikimedia.org", "upload.wikimedia.org"];

@@ -102,6 +102,21 @@ describe("public pages", () => {
     assert.equal((await call("/nope")).status, 404);
     assert.equal((await call("/patiala-to-nope-taxi")).status, 404);
   });
+  test("every image loads without the host's image service", async () => {
+    const srcs = new Set<string>();
+    for (const path of ["/", "/car-rental-in-patiala", "/taxi-service-in-patiala", "/taxi-company-in-patiala", "/patiala-taxi-reviews", "/patiala-travel-blog", "/photo-credits", "/patiala-taxi-booking", "/admin/login"]) {
+      const html = (await call(path)).body.text as string;
+      assert.ok(!html.includes("/_next/image"), path);
+      for (const [, set] of html.matchAll(/(?:srcSet|src)="([^"]+)"/g))
+        for (const part of set.split(", ")) if (/^\/(cars|logo|api\/media)\//.test(part)) srcs.add(part.split(" ")[0]);
+    }
+    assert.ok(srcs.size > 30, `only ${srcs.size} images`);
+    for (const src of srcs) {
+      const r = await fetch(BASE + src);
+      assert.equal(r.status, 200, src);
+      assert.match(r.headers.get("content-type") ?? "", /^image\//, src);
+    }
+  });
   test("old short addresses redirect for good", async () => {
     const moved = { "/services?a=1": "/taxi-service-in-patiala?a=1", "/destinations": "/outstation-taxi-from-patiala", "/destinations/agra": "/patiala-to-agra-taxi", "/blog/one-way-round-trip-or-local-rental": "/patiala-travel-blog/one-way-round-trip-or-local-rental", "/booking": "/patiala-taxi-booking" };
     for (const [from, to] of Object.entries(moved)) {
@@ -309,6 +324,11 @@ describe("admin work", () => {
     assert.equal((await call(`/api/admin/content/testimonials/${doc?._id}`, "PATCH", { isActive: true })).status, 401);
     assert.equal((await as(manager)(`/api/admin/content/testimonials/${doc?._id}`, "PATCH", { isActive: true })).status, 200);
     for (const page of await shown()) { assert.match(page, /Zoya Rider/); assert.ok(page.includes(String(saved?._id))); assert.ok(!page.includes("9822222222")); }
+    for (const [query, width] of [["?w=480", 400], ["?w=7", 400], ["", 400]] as const) {
+      const r: Response = await fetch(`${BASE}${doc?.photo}${query}`);
+      assert.deepEqual([r.status, r.headers.get("content-type"), (await sharp(await r.arrayBuffer()).metadata()).width], [200, "image/webp", width], query);
+      assert.match(r.headers.get("cache-control") ?? "", /s-maxage/);
+    }
     assert.equal((await o("/api/admin/notifications")).body.reviews, 0);
     const edit = (photo: string) => o(`/api/admin/content/testimonials/${doc?._id}`, "PUT", { name: "Zoya Rider", message: "Edited", rating: 4, photo });
     assert.equal((await edit(doc?.photo)).status, 200);

@@ -19,7 +19,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }, { protocol: "https", hostname: "thumb.wikimedia.org" }, { protocol: "https", hostname: "upload.wikimedia.org" }] },
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts" },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
   // The first version of the site used short addresses. Links and search results may still point to them.
   async redirects() {
