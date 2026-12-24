@@ -53,7 +53,7 @@ export default async function Confirmation({ params, searchParams }: { params: P
         <div className="rounded-3xl bg-brand p-7 text-white sm:p-10">
           <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
           <p className="mt-3 max-w-xl text-lg text-white/90">{text}</p>
-          <p className="mt-7 text-white/85">Booking ID</p>
+          <p className="mt-7 text-white">Booking ID</p>
           <p className="font-display text-3xl font-bold tracking-wide select-all sm:text-4xl">{b.bookingId}</p>
         </div>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">

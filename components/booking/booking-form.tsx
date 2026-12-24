@@ -109,11 +109,11 @@ export function BookingForm({ options, places, today, prefill, vehicleName, fare
   return (
     <form onSubmit={(e) => handleSubmit(submit, () => setFormError("Please check the highlighted fields"))(e)} noValidate className="grid items-start gap-5 sm:gap-8 lg:grid-cols-[1.75fr_1fr]">
       <div className="min-w-0 space-y-5 sm:space-y-8">
-        <section className="card p-5 sm:p-7">
+        <section className="card border-t-4 border-t-leaf p-5 sm:p-7">
           <h2 className="text-xl font-bold">Your trip</h2>
           <fieldset className="mt-5">
             <legend className="sr-only">Trip type</legend>
-            <div className="grid grid-cols-3 gap-1 rounded-2xl bg-mist p-1">
+            <div className="grid grid-cols-3 gap-1 rounded-2xl bg-mint p-1">
               {TRIP_TYPES.map((t) => (
                 <label key={t} className={cn("flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-2 py-1.5 text-center text-sm font-semibold transition-colors has-focus-visible:outline-3 has-focus-visible:outline-leaf sm:text-base", tripType === t ? "bg-brand text-white" : "text-slate hover:text-brand")}>
                   <input type="radio" value={t} {...register("tripType")} className="sr-only" />{TRIP_LABELS[t]}
@@ -152,7 +152,7 @@ export function BookingForm({ options, places, today, prefill, vehicleName, fare
           </div>
         </section>
 
-        <section className="card p-5 sm:p-7">
+        <section className="card border-t-4 border-t-leaf p-5 sm:p-7">
           <h2 className="text-xl font-bold">Vehicle</h2>
           {vehicle && vehicleName && (
             <p className="mt-3 flex flex-wrap items-center gap-x-3 rounded-xl bg-mint px-4 py-2.5 text-brand">
@@ -181,7 +181,7 @@ export function BookingForm({ options, places, today, prefill, vehicleName, fare
           </Field>
         </section>
 
-        <section className="card p-5 sm:p-7">
+        <section className="card border-t-4 border-t-leaf p-5 sm:p-7">
           <h2 className="text-xl font-bold">Your details</h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <Field id="name" label="Full name" error={err("name")} className="sm:col-span-2"><input {...register("name")} {...props("name")} className="input" autoComplete="name" maxLength={80} /></Field>
@@ -195,7 +195,7 @@ export function BookingForm({ options, places, today, prefill, vehicleName, fare
         </section>
       </div>
 
-      <aside className="card p-5 sm:p-7 lg:sticky lg:top-26" aria-label="Fare estimate">
+      <aside className="card border-t-4 border-t-leaf p-5 sm:p-7 lg:sticky lg:top-26" aria-label="Fare estimate">
         <h2 className="text-xl font-bold">Fare estimate</h2>
         <div className="mt-5 min-h-28" aria-live="polite" aria-busy={loading}>
           {!key ? <p className="leading-relaxed text-slate">Fill in your trip and the fare will appear here, part by part.</p>

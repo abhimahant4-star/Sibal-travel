@@ -11,13 +11,13 @@ export function MilestoneRoad({ routes, from }: { routes: Destination[]; from: s
   return (
     <nav aria-label={`Distances from ${from}`} className="relative">
       <div className="overflow-x-auto [scrollbar-width:none]">
-        <ul className="flex w-max items-end gap-4 px-4 pt-2 sm:px-6 lg:px-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:justify-between lg:gap-1">
+        <ul className="flex w-max items-end gap-4 px-4 pt-2 sm:px-6 lg:px-8 lg:mx-auto lg:w-full lg:max-w-7xl lg:pr-24 min-[1500px]:pr-8 lg:justify-between lg:gap-1">
           {stones.map((d) => (
             <li key={d._id} className="shrink-0"><Link href={routePath(d.slug)} className="block origin-bottom rounded-t-[3.25rem] transition-transform duration-200 hover:-translate-y-1.5"><Milestone place={d.name} km={d.distanceKm!} className="lg:max-xl:w-24" /></Link></li>
           ))}
         </ul>
       </div>
-      <div className="grid h-9 place-items-center bg-[#26302b]" aria-hidden><div className="w-full border-t-3 border-dashed border-sun" /></div>
+      <div className="grid h-9 place-items-center bg-[#141c18]" aria-hidden><div className="w-full border-t-3 border-dashed border-sun" /></div>
     </nav>
   );
 }

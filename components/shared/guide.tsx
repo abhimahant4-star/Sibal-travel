@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import { JsonLd } from "./json-ld";
 
 export const GuideSections = ({ guide }: { guide: GuideCopy }) => (
-  <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+  <div className="grid gap-5 sm:grid-cols-2">
     {guide.sections.map((x) => (
-      <div key={x.title} className="border-t-3 border-leaf pt-4">
+      <div key={x.title} className="rounded-2xl border border-line border-t-4 border-t-leaf bg-white p-5 shadow-card sm:p-6">
         <h3 className="text-xl font-bold">{x.title}</h3>
         <p className="mt-2 leading-relaxed text-slate">{x.text}</p>
       </div>

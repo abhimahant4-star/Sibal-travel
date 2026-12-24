@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Sibal Travel",
 };
-export const viewport: Viewport = { themeColor: "#075b36" };
+export const viewport: Viewport = { themeColor: "#033a21" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

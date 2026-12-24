@@ -10,10 +10,10 @@ import { routeName, whatsappLink } from "@/lib/utils";
 export function Footer({ settings, services, routes }: { settings: SiteSettings; services: Service[]; routes: Destination[] }) {
   const { contact, social, company, footer, branding, website } = settings;
   const socials = (["facebook", "instagram", "youtube", "x"] as const).filter((k) => social[k]);
-  const heading = "font-display text-base font-semibold text-white";
-  const link = "tap text-white/80 transition-colors hover:text-white hover:underline";
+  const heading = "font-display text-base font-semibold text-glow";
+  const link = "tap text-white/85 transition-colors hover:text-glow hover:underline";
   return (
-    <footer className="no-print bg-brand-deep text-white/80">
+    <footer className="no-print bg-linear-to-b from-brand-deep to-[#02281a] text-white/85">
       <div className="shell grid grid-cols-2 gap-x-6 gap-y-8 py-12 lg:gap-10 lg:py-14 lg:grid-cols-[1.5fr_1fr_1.2fr_1.5fr]">
         <div className="max-sm:col-span-2">
           <span className="inline-block rounded-xl bg-white p-3">
@@ -25,7 +25,7 @@ export function Footer({ settings, services, routes }: { settings: SiteSettings;
               {socials.map((k) => (
                 <li key={k}>
                   <a href={social[k]} target="_blank" rel="noopener noreferrer" aria-label={`${company.name} on ${k === "x" ? "X" : k}`}
-                    className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-leaf"><BrandIcon name={k} /></a>
+                    className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-glow hover:text-brand-deep"><BrandIcon name={k} /></a>
                 </li>
               ))}
             </ul>
@@ -45,7 +45,7 @@ export function Footer({ settings, services, routes }: { settings: SiteSettings;
         </div>
         <div className="max-sm:col-span-2">
           <h2 className={heading}>Get in touch</h2>
-          <ul className="mt-2 max-lg:[&>li]:min-h-11 max-lg:[&>li]:items-center lg:mt-4 lg:space-y-3 lg:[&_svg]:mt-1 [&_svg]:size-4 [&_svg]:shrink-0 [&>li]:flex [&>li]:gap-3">
+          <ul className="mt-2 max-lg:[&>li]:min-h-11 max-lg:[&>li]:items-center lg:mt-4 lg:space-y-3 lg:[&_svg]:mt-1 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-glow [&>li]:flex [&>li]:gap-3">
             {contact.phone && <li><Phone aria-hidden /><a className={link} href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a></li>}
             {contact.whatsapp && <li><BrandIcon name="whatsapp" /><a className={link} target="_blank" rel="noopener noreferrer" href={whatsappLink(contact.whatsapp, website.whatsappMessage)}>WhatsApp us</a></li>}
             {contact.email && <li><Mail aria-hidden /><a className={`${link} break-all`} href={`mailto:${contact.email}`}>{contact.email}</a></li>}

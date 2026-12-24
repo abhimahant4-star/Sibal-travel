@@ -7,9 +7,9 @@ import { telLink, whatsappLink } from "@/lib/utils";
 export function TopBar({ contact, message }: { contact: SiteSettings["contact"]; message: string }) {
   const { phone, whatsapp, email } = contact;
   if (!phone && !whatsapp && !email) return null;
-  const link = "flex min-h-11 items-center gap-1.5 whitespace-nowrap hover:underline lg:min-h-10 [&_svg]:size-4 [&_svg]:shrink-0";
+  const link = "flex min-h-11 items-center gap-1.5 whitespace-nowrap hover:underline lg:min-h-10 [&_svg]:text-glow [&_svg]:size-4 [&_svg]:shrink-0";
   return (
-    <div className="no-print bg-brand-deep text-xs font-medium text-white min-[400px]:text-sm">
+    <div className="no-print bg-linear-to-r from-brand-deep to-brand text-xs font-medium text-white min-[400px]:text-sm">
       <div className="shell flex items-center justify-between gap-x-3 sm:justify-start sm:gap-x-7">
         {phone && <a href={telLink(phone)} aria-label={`Call ${phone}`} className={link}><Phone aria-hidden />{phone}</a>}
         {/* Phones have WhatsApp in the bar along the bottom. */}

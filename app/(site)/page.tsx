@@ -58,22 +58,24 @@ export default async function Home() {
     ...(Object.values(s.social).some(Boolean) && { sameAs: Object.values(s.social).filter(Boolean) }),
   };
 
+  // The part after the first comma gets the bright colour.
+  const [, lead = s.hero.heading, rest = ""] = s.hero.heading.match(/^([^,]*,)(.*)$/) ?? [];
   return (
     <>
       <JsonLd data={jsonLd} />
 
       <section className="relative isolate overflow-hidden bg-brand-deep text-white">
-        <div className="absolute inset-0 -z-20 overflow-hidden"><Photo src={s.hero.image} alt="" sizes="100vw" priority /></div>
-        <div className="absolute inset-0 -z-10 bg-linear-to-b from-brand-deep/80 via-brand-deep/45 to-brand-deep/85 lg:bg-linear-to-r lg:from-brand-deep/90 lg:via-brand-deep/45 lg:to-brand-deep/20" />
+        <div className="absolute inset-0 -z-20 overflow-hidden"><Photo src={s.hero.image} alt="" sizes="100vw" priority className="bg-brand" /></div>
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-brand-deep/85 via-brand-deep/60 to-brand-deep/90 lg:bg-linear-to-r lg:from-brand-deep/95 lg:via-brand-deep/65 lg:to-brand-deep/25" />
         <div className="shell grid gap-9 pt-9 pb-10 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-10 lg:pt-16 lg:pb-12 xl:gap-16">
           <Reveal>
             <h1>
               <span className="block text-lg font-semibold tracking-normal text-sun sm:text-2xl">{city} taxi service</span>
-              <span className="mt-3 block text-[clamp(1.75rem,9vw,2.6rem)] leading-[1.06] font-extrabold sm:text-5xl xl:text-6xl">{s.hero.heading}</span>
+              <span className="mt-3 block text-[clamp(1.75rem,9vw,2.6rem)] leading-[1.06] font-extrabold sm:text-5xl xl:text-[3.4rem]">{lead} {rest && <span className="inline-block text-glow">{rest.trim()}</span>}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/95 sm:text-xl">{s.hero.subtitle}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href={PATHS.destinations} className="btn btn-light">See routes and fares</Link>
+              <Link href={PATHS.destinations} className="btn btn-glow">See routes and fares</Link>
               {/* Phones and tablets have these in the bar at the bottom of the screen. */}
               <ContactActions settings={s} className="btn-ghost-light max-lg:hidden" />
             </div>
@@ -112,17 +114,17 @@ export default async function Home() {
               <div className="relative mt-7 aspect-16/10 overflow-hidden rounded-3xl rounded-tr-[7rem]"><Photo src={services.find((x) => x.icon === "route")?.image ?? services[0].image} alt="A car on a mountain road in the Himalayas" sizes="(min-width:1024px) 40vw, 100vw" /></div>
               <div className="mt-5"><More href={PATHS.services}>All services</More></div>
             </div>
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="grid gap-3">
               {services.slice(0, 8).map((x) => {
                 const Icon = serviceIcons[x.icon] ?? serviceIcons.car;
                 return (
-                  <li key={x._id} className="group relative flex items-center gap-4 py-4.5 sm:gap-5">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint text-brand transition-colors group-hover:bg-brand group-hover:text-white"><Icon className="size-5.5" aria-hidden /></span>
+                  <li key={x._id} className="card card-lift group relative flex items-center gap-4 p-4 sm:gap-5">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-leaf to-brand text-white shadow-card"><Icon className="size-5.5" aria-hidden /></span>
                     <div className="min-w-0 flex-1">
                       <h3 className="text-lg font-bold"><Link href={x.isEnquiry ? `${PATHS.contact}?topic=package` : `${PATHS.booking}?trip=${x.tripType}`} className="after:absolute after:inset-0 group-hover:text-brand">{x.title}</Link></h3>
                       <p className="mt-0.5 leading-relaxed text-slate">{x.description}</p>
                     </div>
-                    <span className="shrink-0 text-right text-sm text-slate max-sm:hidden">{x.startingPrice ? <>From <span className="block font-display text-lg font-bold text-ink">{formatINR(x.startingPrice)}</span></> : "On request"}</span>
+                    <span className="shrink-0 text-right text-sm text-slate max-sm:hidden">{x.startingPrice ? <>From <span className="block font-display text-lg font-bold text-brand">{formatINR(x.startingPrice)}</span></> : "On request"}</span>
                     <ArrowRight className="size-5 shrink-0 text-leaf transition-transform group-hover:translate-x-1" aria-hidden />
                   </li>
                 );
@@ -141,16 +143,16 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="bg-brand-deep text-white">
+      <section className="bg-linear-to-br from-brand-deep to-[#045229] text-white">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-80 lg:min-h-full"><Photo src={s.about.image} alt="A white Toyota Innova Crysta ready for a trip" sizes="(min-width:1024px) 50vw, 100vw" /></div>
           <div className="px-4 py-16 sm:px-10 sm:py-24 lg:px-16">
             <h2 className="h2">Why choose {s.company.name}</h2>
-            <ul className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            <ul className="mt-9 grid gap-4 sm:grid-cols-2">
               {s.about.trustPoints.map((p) => (
-                <li key={p.title}>
-                  <h3 className="flex items-center gap-2.5 text-lg font-semibold"><Check className="size-5 shrink-0 text-sun" strokeWidth={3} aria-hidden />{p.title}</h3>
-                  <p className="mt-1.5 leading-relaxed text-white/85">{p.text}</p>
+                <li key={p.title} className="rounded-2xl border border-white/20 bg-white/8 p-5">
+                  <h3 className="flex items-center gap-2.5 text-lg font-semibold"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-glow text-brand-deep"><Check className="size-4.5" strokeWidth={3.5} aria-hidden /></span>{p.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-white/90">{p.text}</p>
                 </li>
               ))}
             </ul>
@@ -162,10 +164,10 @@ export default async function Home() {
         <div className="shell">
           <h2 className="h2">How {city} taxi booking works</h2>
           <ol className="relative mt-12 grid gap-9 lg:grid-cols-4 lg:gap-6">
-            <span aria-hidden className="absolute top-3 bottom-3 left-[1.3rem] border-l-3 border-dashed border-leaf/50 lg:top-[1.3rem] lg:right-[12%] lg:bottom-auto lg:left-6 lg:border-t-3 lg:border-l-0" />
+            <span aria-hidden className="absolute top-3 bottom-3 left-[1.55rem] border-l-3 border-dashed border-leaf lg:top-[1.55rem] lg:right-[12%] lg:bottom-auto lg:left-6 lg:border-t-3 lg:border-l-0" />
             {STEPS.map(([title, text], i) => (
               <li key={title} className="relative flex gap-5 lg:block">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand font-display text-lg font-bold text-white ring-8 ring-white">{i + 1}</span>
+                <span className="grid size-13 shrink-0 place-items-center rounded-full bg-linear-to-br from-leaf to-brand font-display text-xl font-bold text-white shadow-lift ring-8 ring-white">{i + 1}</span>
                 <div className="lg:mt-5"><h3 className="text-xl font-bold">{title}</h3><p className="mt-1.5 leading-relaxed text-slate">{text}</p></div>
               </li>
             ))}

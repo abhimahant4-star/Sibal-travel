@@ -11,7 +11,7 @@ const Text = ({ parts }: { parts: Inline[] }) =>
 
 export function Article({ source }: { source: string }) {
   return (
-    <div className="space-y-5 text-lg leading-relaxed wrap-anywhere text-[#3b4a42]">
+    <div className="space-y-5 text-lg leading-relaxed wrap-anywhere text-[#2b3d33]">
       {parseArticle(source).map((b, i) => {
         switch (b.type) {
           case "h2": return <h2 key={i} className="pt-5 text-2xl font-bold text-ink sm:text-3xl"><Text parts={b.content} /></h2>;

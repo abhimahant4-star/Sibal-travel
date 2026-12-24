@@ -20,7 +20,7 @@ export function FareTable({ routes, vehicles, rules, settings: s, caption }: { r
       <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
         <table className="w-full text-left">
           <caption className="sr-only">{caption}</caption>
-          <thead className="bg-brand text-white">
+          <thead className="bg-linear-to-r from-brand-deep to-brand text-white">
             <tr>
               <th scope="col" className="px-4 py-3.5 font-semibold sm:px-6">Route</th>
               <th scope="col" className="px-4 py-3.5 font-semibold max-lg:hidden">Drive time</th>
@@ -29,7 +29,7 @@ export function FareTable({ routes, vehicles, rules, settings: s, caption }: { r
           </thead>
           <tbody className="divide-y divide-line">
             {rows.map(({ d, fares }) => (
-              <tr key={d._id} className="relative transition-colors hover:bg-mint/60">
+              <tr key={d._id} className="relative transition-colors even:bg-mist hover:bg-mint">
                 <th scope="row" className="px-4 py-3.5 font-semibold sm:px-6">
                   <Link href={routePath(d.slug)} className="after:absolute after:inset-0 hover:text-brand">{s.booking.baseCity && <span className="max-sm:hidden">{s.booking.baseCity} to </span>}{d.name}</Link>
                   <span className="block text-sm font-normal text-slate">{d.distanceKm} km<span className="lg:hidden">{d.travelTime && `, ${d.travelTime}`}</span></span>
@@ -37,7 +37,7 @@ export function FareTable({ routes, vehicles, rules, settings: s, caption }: { r
                 <td className="px-4 py-3.5 text-slate max-lg:hidden">{d.travelTime}</td>
                 {columns.map((c, i) => {
                   const f = fares.find((x) => x.category === c);
-                  return <td key={c} className={cn("px-3 py-3.5 text-right font-display font-bold tabular-nums sm:px-6", hide(i))}>{f ? formatINR(f.total) : "On request"}</td>;
+                  return <td key={c} className={cn("px-3 py-3.5 text-right font-display font-bold text-brand tabular-nums sm:px-6", hide(i))}>{f ? formatINR(f.total) : "On request"}</td>;
                 })}
               </tr>
             ))}

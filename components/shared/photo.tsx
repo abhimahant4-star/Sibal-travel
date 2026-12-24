@@ -11,6 +11,6 @@ export function Photo({ src, alt, sizes, priority, className }: { src: string; a
       </div>
     );
   return (
-    <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className={cn("bg-mint object-cover", className)} />
+    <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className={cn("object-cover", className, !className?.includes("bg-") && "bg-mint")} />
   );
 }

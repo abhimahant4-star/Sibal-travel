@@ -16,7 +16,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
       <PageHead title="Bookings" text={`${total} ${filtered ? "matching " : ""}booking${total === 1 ? "" : "s"}`} />
       <form key={JSON.stringify(params)} action="/admin/bookings" className="@container card mb-5 p-4">
         {/* Sized by the space left beside the sidebar, not by the screen. */}
-        <div className="grid grid-cols-2 @3xl:grid-cols-4 @5xl:grid-cols-[1.7fr_1fr_1fr_1.1fr_1.1fr_auto] items-end gap-3 *:min-w-0 sm:gap-4">
+        <div className="grid grid-cols-2 @3xl:grid-cols-4 @5xl:grid-cols-[1.4fr_1.25fr_1fr_1.1fr_1.1fr_auto] items-end gap-3 *:min-w-0 sm:gap-4">
         <label className="col-span-2 @5xl:col-span-1"><span className="label">Search</span><input name="q" type="search" defaultValue={params.q} placeholder="ID, name, phone, place" className="input" /></label>
         <label className="col-span-2 @xs:col-span-1"><span className="label">Status</span><select name="status" defaultValue={params.status} className="input"><option value="">All</option>{BOOKING_STATUSES.map((s) => <option key={s} value={s}>{BOOKING_STATUS_LABELS[s]}</option>)}</select></label>
         <label className="col-span-2 @xs:col-span-1"><span className="label">Date of</span><select name="by" defaultValue={params.by} className="input"><option value="">Pickup</option><option value="created">Request</option></select></label>

@@ -32,7 +32,7 @@ export default async function About() {
           <div className="relative aspect-4/3 overflow-hidden rounded-3xl"><Photo src={about.image} alt="A white Toyota Innova Crysta ready for a trip" sizes="(min-width:1024px) 50vw, 100vw" /></div>
         </div>
       </section>
-      <section className="bg-brand text-white">
+      <section className="bg-linear-to-r from-brand-deep to-brand text-white">
         <div className="shell grid gap-10 py-16 md:grid-cols-2 md:gap-16 sm:py-20">
           {[["Our mission", about.mission], ["Our vision", about.vision]].map(([title, text]) => (
             <div key={title}><h2 className="text-2xl font-bold">{title}</h2><p className="mt-3 text-xl leading-relaxed whitespace-pre-line text-white/95">{text}</p></div>
@@ -49,8 +49,8 @@ export default async function About() {
         <section className="band bg-mist">
           <div className="shell">
             <h2 className="h2">Why travellers choose our taxi company in {city}</h2>
-            <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {about.trustPoints.map((p) => <li key={p.title}><Check className="size-7 text-leaf" strokeWidth={3} aria-hidden /><h3 className="mt-3 text-lg font-bold">{p.title}</h3><p className="mt-1.5 leading-relaxed text-slate">{p.text}</p></li>)}
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {about.trustPoints.map((p) => <li key={p.title} className="card card-lift p-6"><span className="grid size-12 place-items-center rounded-2xl bg-linear-to-br from-leaf to-brand text-white"><Check className="size-6" strokeWidth={3} aria-hidden /></span><h3 className="mt-3 text-lg font-bold">{p.title}</h3><p className="mt-1.5 leading-relaxed text-slate">{p.text}</p></li>)}
             </ul>
           </div>
         </section>

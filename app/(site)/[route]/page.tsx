@@ -63,7 +63,7 @@ export default async function RoutePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <PageHero title={`${route} taxi`} text={d.summary} image={d.image} trail={[["Routes", PATHS.destinations], [d.name, routePath(d.slug)]]}>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href={bookUrl()} className="btn btn-light">Book online</Link>
+          <Link href={bookUrl()} className="btn btn-glow">Book online</Link>
           <ContactActions settings={s} message={message} className="btn-ghost-light max-lg:hidden" />
         </div>
       </PageHero>
@@ -82,7 +82,7 @@ export default async function RoutePage({ params }: Props) {
             <h2 className="mt-10 text-2xl font-bold sm:text-3xl">About the {keyword} trip</h2>
             <p className="mt-3 max-w-prose text-lg leading-relaxed whitespace-pre-line text-slate">{d.description || d.summary}</p>
           </div>
-          <aside className="card h-fit p-6 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <aside className="card h-fit border-t-4 border-t-leaf p-6 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <h2 className="text-xl font-bold">{keyword} fare</h2>
             <p className="mt-1 text-slate">One way, daytime pickup</p>
             {fares.length ? (
@@ -92,7 +92,7 @@ export default async function RoutePage({ params }: Props) {
                     <li key={f.category}>
                       <Link href={bookUrl(f.category)} aria-label={`Book ${f.category} to ${d.name}, ${formatINR(f.total)}`} className="group flex items-center justify-between gap-3 py-3">
                         <span><span className="font-semibold group-hover:text-brand group-hover:underline">{f.category}</span><span className="block text-sm text-slate">Up to {f.seats} passengers</span></span>
-                        <span className="font-display text-lg font-bold tabular-nums">{formatINR(f.total)}</span>
+                        <span className="font-display text-lg font-bold text-brand tabular-nums">{formatINR(f.total)}</span>
                       </Link>
                     </li>
                   ))}
@@ -101,7 +101,7 @@ export default async function RoutePage({ params }: Props) {
               </>
             ) : <p className="mt-2 text-slate">{d.startingPrice ? `From ${formatINR(d.startingPrice)}. ` : ""}Contact us for the price of this trip.</p>}
             <div className="mt-5 grid gap-2.5">
-              <Link href={bookUrl()} className="btn btn-primary">Book online</Link>
+              <Link href={bookUrl()} className="btn btn-glow">Book online</Link>
               <ContactActions settings={s} message={message} className="btn-outline" />
             </div>
           </aside>
@@ -120,7 +120,7 @@ export default async function RoutePage({ params }: Props) {
             <p className="lede mb-9">Tell us which stops you want and we will plan the drive around them.</p>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {d.places.map((p) => (
-                <li key={p.name} className="card">
+                <li key={p.name} className="card card-lift">
                   {p.image && <div className="relative aspect-3/2"><Photo src={p.image} alt={`${p.name}, ${d.name}`} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" /></div>}
                   <div className="p-5"><h3 className="text-xl font-bold">{p.name}</h3>{p.text && <p className="mt-2 leading-relaxed text-slate">{p.text}</p>}</div>
                 </li>

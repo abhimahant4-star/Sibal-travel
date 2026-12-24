@@ -5,18 +5,20 @@
   --font-display: var(--font-archivo), var(--font-figtree), sans-serif;
 }
 @theme {
-  --color-brand: #075b36;
-  --color-brand-deep: #04402a;
-  --color-leaf: #21a447;
-  --color-mint: #e6f5ea;
-  --color-mist: #f5f8f6;
-  --color-line: #dde6e0;
-  --color-ink: #1d2823;
-  --color-slate: #54635b;
-  --color-sun: #ffc53d;
+  --color-brand: #057a37;
+  --color-brand-deep: #033a21;
+  --color-leaf: #10a54b;
+  /* The bright accent. Always carries dark text, or sits on a dark background. */
+  --color-glow: #2be070;
+  --color-mint: #dff8e7;
+  --color-mist: #f1faf4;
+  --color-line: #cfe5d7;
+  --color-ink: #0f2018;
+  --color-slate: #43564c;
+  --color-sun: #ffca3a;
   --color-danger: #b3261e;
-  --shadow-card: 0 1px 2px rgb(4 64 42 / 0.05), 0 8px 24px -12px rgb(4 64 42 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(4 64 42 / 0.06), 0 24px 48px -20px rgb(4 64 42 / 0.32);
+  --shadow-card: 0 1px 2px rgb(3 58 33 / 0.06), 0 10px 28px -14px rgb(3 58 33 / 0.28);
+  --shadow-lift: 0 2px 6px rgb(3 58 33 / 0.08), 0 28px 52px -20px rgb(3 90 45 / 0.45);
 }
 
 @layer base {
@@ -33,7 +35,7 @@
   ::-webkit-date-and-time-value { text-align: left; }
   button:not(:disabled), [role="button"], summary, select { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 2px; }
-  ::selection { background: #bfe8c9; }
+  ::selection { background: #a9f3c4; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -47,18 +49,24 @@
   .lede { @apply mt-3 max-w-2xl text-lg leading-relaxed text-slate; }
 
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-55; }
-  .btn-primary { @apply bg-brand text-white shadow-[0_6px_16px_-8px_rgb(4_64_42/0.7)] hover:bg-brand-deep; }
+  .btn-primary { @apply bg-linear-to-b from-[#06843c] to-[#046a2f] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_10px_20px_-10px_rgb(5_122_55/0.85)] hover:brightness-90; }
+  /* The main action of a page. A light sweeps across it on hover. */
+  .btn-glow { @apply relative isolate overflow-hidden bg-linear-to-b from-[#5cf294] to-[#1fd565] font-bold text-brand-deep shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_12px_26px_-10px_rgb(31_213_101/0.8)] hover:-translate-y-0.5; }
+  .btn-glow::after { content: ""; @apply absolute inset-y-0 -left-1/2 -z-10 w-1/3 -skew-x-20 bg-white/55 transition-[left] duration-500; }
+  .btn-glow:hover::after { left: 120%; }
   .btn-light { @apply bg-white text-brand hover:bg-mint; }
-  .btn-outline { @apply border border-line bg-white text-ink hover:border-brand hover:text-brand; }
-  .btn-ghost-light { @apply border border-white/60 text-white hover:bg-white/15; }
+  .btn-outline { @apply border-2 border-brand/30 bg-white text-brand hover:border-brand hover:bg-mint; }
+  .btn-ghost-light { @apply border-2 border-white/70 text-white hover:border-glow hover:text-glow; }
   .btn-danger { @apply bg-danger text-white hover:brightness-90; }
   /* Below lg the screen is probably touched, so targets are at least 44px tall. */
   .btn-sm { @apply min-h-11 px-4 py-1.5 text-sm lg:min-h-9; }
   .tap { @apply max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center; }
 
   .card { @apply overflow-hidden rounded-2xl border border-line bg-white shadow-card; }
+  /* Cards that can be clicked rise and pick up a green edge. */
+  .card-lift { @apply transition duration-300 hover:-translate-y-1.5 hover:border-leaf hover:shadow-lift; }
   .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
-  .input { @apply block min-h-11 w-full rounded-xl border border-[#b9c8bf] bg-white px-3.5 py-2.5 text-base text-ink transition placeholder:text-[#76867d] hover:border-slate focus:border-brand focus:outline-3 focus:outline-offset-0 focus:outline-leaf/30; }
+  .input { @apply block min-h-11 w-full rounded-xl border border-[#8fb09c] bg-white px-3.5 py-2.5 text-base text-ink transition placeholder:text-[#5f7267] hover:border-slate focus:border-brand focus:outline-3 focus:outline-offset-0 focus:outline-leaf/30; }
   .input[aria-invalid="true"] { @apply border-danger focus:outline-danger/20; }
   .error { @apply mt-1.5 text-sm font-medium text-danger; }
   .hint { @apply mt-1.5 text-sm text-slate; }
