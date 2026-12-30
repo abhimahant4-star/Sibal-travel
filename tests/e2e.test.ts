@@ -117,6 +117,11 @@ describe("public pages", () => {
       assert.match(r.headers.get("content-type") ?? "", /^image\//, src);
     }
   });
+  test("the footer opens the admin panel in a new tab, behind the login", async () => {
+    assert.match((await call("/")).body.text, /<a href="\/admin" target="_blank" rel="nofollow noopener"/);
+    const r = await fetch(`${BASE}/admin`);
+    assert.equal(new URL(r.url).pathname, "/admin/login");
+  });
   test("old short addresses redirect for good", async () => {
     const moved = { "/services?a=1": "/taxi-service-in-patiala?a=1", "/destinations": "/outstation-taxi-from-patiala", "/destinations/agra": "/patiala-to-agra-taxi", "/blog/one-way-round-trip-or-local-rental": "/patiala-travel-blog/one-way-round-trip-or-local-rental", "/booking": "/patiala-taxi-booking" };
     for (const [from, to] of Object.entries(moved)) {

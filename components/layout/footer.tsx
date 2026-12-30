@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, LockKeyhole, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandIcon } from "@/components/shared/icons";
@@ -64,7 +64,12 @@ export function Footer({ settings, services, routes }: { settings: SiteSettings;
         </nav>
       )}
       <div className="border-t border-white/15">
-        <div className="shell flex flex-wrap items-center justify-between gap-x-6 py-4 text-sm"><p>© {new Date().getFullYear()} {footer.copyright}</p><Link href="/photo-credits" className={link}>Photo credits</Link></div>
+        <div className="shell flex flex-wrap items-center justify-between gap-x-6 py-4 text-sm"><p>© {new Date().getFullYear()} {footer.copyright}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/photo-credits" className={link}>Photo credits</Link>
+            <a href="/admin" target="_blank" rel="nofollow noopener" className="btn btn-ghost-light btn-sm"><LockKeyhole className="size-4" aria-hidden />Admin<span className="sr-only"> panel, opens in a new tab</span></a>
+          </div>
+        </div>
       </div>
     </footer>
   );
